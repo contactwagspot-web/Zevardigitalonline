@@ -1,0 +1,4374 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIMI ANTONELLI — GRIDO1 Racing Systems</title>
+<script>
+  history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/",
+    "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Tier 1 — raw tokens */
+  --raw-color-ice-50: #f7fafb;
+  --raw-color-ice-100: #ebeef1;
+  --raw-color-ice-200: #dfe5e9;
+  --raw-color-steel-400: #b6c1c8;
+  --raw-color-ink-950: #090a0b;
+  --raw-color-ink-900: #0e0f14;
+  --raw-color-ink-800: #1b1d24;
+  --raw-color-ink-700: #2a2d36;
+  --raw-color-ink-alpha-35: rgb(9 10 11 / 0.35);
+  --raw-color-slate-500: #7a7a7a;
+  --raw-color-slate-600: #4d4d4d;
+  --raw-color-slate-900: #1e1e1e;
+  --raw-color-cyan-400: #02d2e3;
+  --raw-color-cyan-alpha-25: rgb(2 210 227 / 0.25);
+  --raw-color-stone-600: #535450;
+  --raw-color-white-alpha-10: rgb(255 255 255 / 0.1);
+  --raw-color-white-alpha-20: rgb(255 255 255 / 0.2);
+  --raw-color-ink-alpha-08: rgb(9 10 11 / 0.08);
+  --raw-color-white-alpha-40: rgb(255 255 255 / 0.4);
+  --raw-color-white: #ffffff;
+  --raw-color-orange-500: #ff6b00;
+
+  --raw-font-size-96: 6rem;
+  --raw-font-size-70: 4.375rem;
+  --raw-font-size-52: 3.25rem;
+  --raw-font-size-38: 2.375rem;
+  --raw-font-size-20: 1.25rem;
+  --raw-font-size-18: 1.125rem;
+  --raw-font-size-16: 1rem;
+  --raw-font-size-14: 0.875rem;
+  --raw-font-size-12: 0.75rem;
+  --raw-font-size-55: 3.4375rem;
+  --raw-font-size-36: 2.25rem;
+
+  --raw-leading-95: 0.95;
+  --raw-leading-90: 0.9;
+  --raw-leading-72: 0.72;
+  --raw-leading-110: 1.1;
+  --raw-tracking-stat: -0.08em;
+  --raw-tracking-label: -0.04em;
+  --raw-tracking-eyebrow: -0.02em;
+
+  --raw-radius-16: 1rem;
+  --raw-radius-48: 3rem;
+  --raw-radius-100: 6.25rem;
+  --raw-duration-fast: 150ms;
+  --raw-duration-normal: 250ms;
+  --raw-duration-slow: 700ms;
+  --raw-edge-fade-share: 10%;
+  --raw-edge-fade-length: 6rem;
+
+  /* Tier 2 — semantic roles */
+  --background: var(--raw-color-ice-50);
+  --foreground: var(--raw-color-ink-950);
+  --foreground-muted: var(--raw-color-ink-alpha-35);
+  --surface-dark: var(--raw-color-ink-900);
+  --surface-dark-raised: var(--raw-color-ink-800);
+  --surface-black: var(--raw-color-ink-950);
+  --surface-muted: var(--raw-color-ice-100);
+  --surface-soft: var(--raw-color-ice-200);
+  --foreground-on-dark: var(--raw-color-white);
+  --foreground-on-dark-muted: var(--raw-color-steel-400);
+  --foreground-on-dark-faint: var(--raw-color-white-alpha-40);
+  --border-muted: var(--raw-color-ice-200);
+  --border-on-dark: var(--raw-color-ink-700);
+  --map-dot: var(--raw-color-slate-500);
+  --map-grid: var(--raw-color-slate-600);
+  --map-grid-ghost: var(--raw-color-slate-900);
+  --map-mark: var(--raw-color-ice-50);
+  --timeline-outline: var(--raw-color-stone-600);
+  --timeline-fill: var(--raw-color-white-alpha-10);
+  --timeline-rail: var(--raw-color-white-alpha-20);
+  --paddock-contour: var(--raw-color-ink-alpha-08);
+  --footer-contour: var(--raw-color-white-alpha-10);
+  --accent: var(--raw-color-cyan-400);
+  --accent-muted: var(--raw-color-cyan-alpha-25);
+  --type-impact: var(--raw-font-size-96);
+  --type-display-lg: var(--raw-font-size-70);
+  --type-display: var(--raw-font-size-52);
+  --type-heading: var(--raw-font-size-38);
+  --type-title: var(--raw-font-size-20);
+  --type-lead: var(--raw-font-size-18);
+  --type-label: var(--raw-font-size-16);
+  --type-body: var(--raw-font-size-14);
+  --type-eyebrow: var(--raw-font-size-12);
+  --type-display-sm: var(--raw-font-size-55);
+  --type-year: var(--raw-font-size-36);
+  --leading-headline: 0.95;
+  --leading-flat: 0.9;
+  --leading-cap: 0.72;
+  --leading-display: 1.1;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-plate: 700ms;
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Oswald", Impact, sans-serif;
+}
+
+/* Root font-size bands */
+html { font-size: 16px; box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+@media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+@media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+@media (max-width: 1279px) { html { font-size: 16px; } }
+
+@media (min-width: 1441px) and (max-width: 1920px) {
+  [data-hero] {
+    --hero-base: calc(1920 / 1440);
+    --type-impact: calc(6rem * var(--hero-base));
+    --type-display-lg: calc(4.375rem * var(--hero-base));
+    --type-display: calc(3.25rem * var(--hero-base));
+    --type-heading: calc(2.375rem * var(--hero-base));
+    --type-title: calc(1.25rem * var(--hero-base));
+    --type-lead: calc(1.125rem * var(--hero-base));
+    --type-label: calc(1rem * var(--hero-base));
+    --type-body: calc(0.875rem * var(--hero-base));
+    --type-eyebrow: calc(0.75rem * var(--hero-base));
+  }
+  [data-hero] [data-hero-panels] { width: calc(13.625rem * var(--hero-base, 1)); }
+  [data-hero] [data-hero-stats]  { width: calc(10.75rem * var(--hero-base, 1)); }
+  [data-hero] [data-hero-map]    { height: calc(3.125rem * var(--hero-base, 1)); width: calc(4.875rem * var(--hero-base, 1)); }
+  [data-season] {
+    --season-base: calc(1920 / 1440);
+    --type-display-sm: calc(3.4375rem * var(--season-base));
+    --type-lead: calc(1.125rem * var(--season-base));
+    --type-body: calc(0.875rem * var(--season-base));
+    --type-eyebrow: calc(0.75rem * var(--season-base));
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100lvh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, dl, dt, dd, ul, li { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, svg { display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Error banner for failed asset loads */
+#asset-error-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: var(--raw-color-orange-500);
+  color: var(--raw-color-ink-950);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.65rem 1rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--raw-color-ink-950);
+}
+#asset-error-banner.is-visible { display: flex; }
+
+/* Sticky Stack */
+.stack-container {
+  position: relative;
+  background: var(--surface-black);
+}
+.stack-pinned {
+  position: sticky;
+  top: 0;
+}
+.stack-inner {
+  transform-origin: center;
+}
+.stack-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-black);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+[data-hero] {
+  position: relative;
+  isolation: isolate;
+  min-height: 100lvh;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.hero-scene-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.hero-scene-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subject Fit Box (below xl) */
+.hero-fit-outer {
+  position: absolute;
+  inset: 0;
+  margin: 0 -1.5rem;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-fit-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100% - 4rem);
+}
+@media (min-width: 768px) {
+  .hero-fit-box { height: calc(100% - 2rem); }
+}
+@media (max-width: 1023px) {
+  .hero-fit-outer {
+    top: auto;
+    height: 70%;
+  }
+  .hero-fit-box { height: 100%; }
+}
+@media (max-width: 639px) {
+  .hero-fit-outer { height: 64%; }
+}
+@media (min-width: 1280px) {
+  .hero-fit-outer { display: none; }
+}
+
+/* Ramps below xl */
+.hero-ramp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  z-index: 10;
+  pointer-events: none;
+  background-image: linear-gradient(to bottom,
+    color-mix(in srgb, var(--background) 0%, transparent) 0%,
+    color-mix(in srgb, var(--background) 6%, transparent) 26%,
+    color-mix(in srgb, var(--background) 20%, transparent) 46%,
+    color-mix(in srgb, var(--background) 45%, transparent) 64%,
+    color-mix(in srgb, var(--background) 74%, transparent) 80%,
+    color-mix(in srgb, var(--background) 93%, transparent) 91%,
+    var(--background) 100%);
+}
+.hero-ramp-sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13rem;
+  height: 26rem;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--background) 60%, var(--background));
+}
+@media (min-width: 768px) {
+  .hero-ramp-sub { display: none; }
+}
+@media (min-width: 1280px) {
+  .hero-ramp { display: none; }
+}
+
+/* Loading Veil */
+.loading-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  pointer-events: auto;
+}
+.veil-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.veil-helmet-box {
+  width: 7.2rem;
+  height: 8.5rem;
+  position: relative;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+.veil-helmet-shell {
+  position: absolute;
+  inset: 0;
+  background: var(--foreground);
+  opacity: 0.12;
+}
+.veil-helmet-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--foreground);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.veil-name {
+  margin-top: 1.75rem;
+  font-size: var(--type-lead);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.18em;
+  color: var(--foreground);
+  opacity: 0;
+  transform: translateY(0.6rem);
+}
+.veil-meter-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--border-muted);
+}
+.veil-meter-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--foreground);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Hero Content Column */
+.hero-content {
+  position: relative;
+  z-index: 20;
+  min-height: 100lvh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  gap: 2rem;
+}
+@media (min-width: 640px) {
+  .hero-content { padding: 1.5rem 2rem; }
+}
+@media (max-width: 1023px) {
+  .hero-content { gap: 1rem; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero-content { gap: 1.5rem; }
+}
+@media (max-width: 639px) {
+  .hero-content { gap: 0.5rem; }
+}
+@media (max-height: 500px) {
+  .hero-content { padding-top: 0.75rem; padding-bottom: 0.75rem; gap: 1rem; }
+}
+@media (min-width: 1280px) {
+  .hero-content { gap: 0; }
+}
+
+/* Masthead */
+.hero-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 30;
+  opacity: 0;
+}
+.hero-logo img {
+  height: 1.5rem;
+  width: auto;
+}
+.hero-nav {
+  display: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.hero-nav ul {
+  display: flex;
+  gap: 4rem;
+}
+.hero-nav a, .hero-garage {
+  font-size: var(--type-label);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--foreground);
+  transition: color var(--duration-fast) var(--ease-entrance);
+  white-space: nowrap;
+}
+.hero-nav a:hover, .hero-garage:hover {
+  color: var(--accent);
+}
+.hero-garage {
+  display: none;
+  font-weight: 700;
+}
+.hero-burger {
+  padding: 0.5rem;
+  margin-right: -0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+.hero-burger span {
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--foreground);
+}
+@media (min-width: 1280px) {
+  .hero-nav { display: block; }
+  .hero-garage { display: inline-block; }
+  .hero-burger { display: none; }
+}
+
+/* Mobile Sheet */
+.mobile-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--background);
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+.mobile-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile-sheet-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-sheet-close span {
+  position: absolute;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--foreground);
+}
+.mobile-sheet-close span:first-child { transform: rotate(45deg); }
+.mobile-sheet-close span:last-child { transform: rotate(-45deg); }
+.mobile-sheet-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.mobile-sheet-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .mobile-sheet-nav ul { gap: 1.5rem; }
+}
+.mobile-sheet-item {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+.mobile-sheet-nav a {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--type-heading);
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--foreground);
+  transition: color var(--duration-fast) var(--ease-entrance);
+  display: inline-block;
+}
+@media (min-width: 640px) {
+  .mobile-sheet-nav a { font-size: var(--type-display); }
+}
+.mobile-sheet-nav a:hover { color: var(--accent); }
+
+/* Hero Middle Row */
+.hero-middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (max-width: 639px) {
+  .hero-middle { gap: 0.5rem; }
+}
+@media (min-width: 768px) {
+  .hero-middle {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .hero-middle {
+    align-items: center;
+  }
+}
+
+/* Identity (left rail) */
+.hero-identity {
+  position: relative;
+  order: 2;
+  max-width: 26.0625rem;
+}
+@media (min-width: 768px) {
+  .hero-identity { order: initial; }
+}
+.hero-driver-id {
+  font-size: var(--type-label);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--foreground-muted);
+  margin-bottom: 1rem;
+  opacity: 0;
+}
+@media (max-height: 500px) {
+  .hero-driver-id { margin-bottom: 0.25rem; }
+}
+@media (min-width: 1280px) {
+  .hero-driver-id {
+    position: absolute;
+    left: 20.0625rem;
+    top: 0.5625rem;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--type-display-lg);
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--foreground);
+  max-width: 6em;
+}
+@media (max-height: 500px) {
+  .hero-name { font-size: var(--type-heading); }
+}
+@media (min-width: 768px) {
+  .hero-name { font-size: var(--type-impact); }
+}
+@media (min-width: 1024px) {
+  .hero-name { font-size: var(--type-display-lg); }
+}
+@media (min-width: 1280px) {
+  .hero-name { font-size: var(--type-impact); }
+}
+.hero-name .text-reveal {
+  justify-content: flex-start;
+  text-align: left;
+  column-gap: 0.22em;
+}
+
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+@media (max-height: 500px) {
+  .hero-meta { gap: 0.25rem; margin-top: 0.5rem; }
+}
+@media (min-width: 1280px) {
+  .hero-meta { margin-top: 6.0625rem; }
+}
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--type-lead);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--foreground);
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+/* Panels (right rail) */
+[data-hero-panels] {
+  order: 3;
+  display: none;
+  flex-wrap: wrap;
+  gap: 2rem;
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+@media (min-width: 640px) {
+  [data-hero-panels] { display: flex; }
+}
+@media (min-width: 768px) {
+  [data-hero-panels] {
+    order: initial;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 13.625rem;
+  }
+}
+
+.bracket-panel {
+  position: relative;
+  padding: 1rem;
+  flex: 1 1 12rem;
+}
+@media (min-width: 640px) {
+  .bracket-panel { padding: 1rem 1.375rem 1.1875rem; }
+}
+@media (min-width: 768px) {
+  .bracket-panel { flex: 0 0 auto; }
+}
+.panel-corner {
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  color: var(--foreground);
+  pointer-events: none;
+}
+.panel-corner--tr { top: 0; right: 0; }
+.panel-corner--tl { top: 0; left: 0; transform: scaleX(-1); }
+.panel-corner--bl { bottom: 0; left: 0; transform: scale(-1); }
+.panel-corner--br { bottom: 0; right: 0; transform: scaleY(-1); }
+
+.panel-eyebrow {
+  font-size: var(--type-eyebrow);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.next-race-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+@media (min-width: 768px) {
+  .next-race-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+.next-race-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: var(--type-body);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+.next-race-dl dt { font-weight: 700; }
+[data-hero-map] {
+  width: 6.25rem;
+  height: 4.375rem;
+  object-fit: contain;
+}
+@media (min-width: 640px) {
+  [data-hero-map] { width: 4.875rem; height: 3.125rem; }
+}
+@media (min-width: 768px) {
+  [data-hero-map] { margin-top: 1.75rem; }
+}
+
+[data-hero-stats] {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  width: 10.75rem;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  [data-hero-stats] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: auto;
+  }
+}
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+@media (min-width: 768px) {
+  .hero-stat-item {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+.hero-stat-item dt {
+  font-size: var(--type-eyebrow);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.hero-stat-item dd {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--type-heading);
+  line-height: 0.72;
+  letter-spacing: -0.08em;
+}
+.hero-stat-item dd .text-reveal {
+  column-gap: 0;
+}
+
+/* Actions Row (foot) */
+.hero-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+@media (min-width: 640px) {
+  .hero-actions {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 2rem;
+  }
+}
+.hero-trailer {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+}
+@media (min-width: 640px) {
+  .hero-trailer { display: flex; }
+}
+.hero-trailer-icon { width: 2rem; height: 2rem; }
+.hero-trailer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: var(--type-body);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+.hero-trailer-label {
+  font-weight: 500;
+  transition: color var(--duration-fast) var(--ease-entrance);
+}
+.hero-trailer:hover .hero-trailer-label { color: var(--accent); }
+.hero-trailer-dur { color: var(--foreground-muted); }
+
+/* Profile CTA */
+.hero-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.5rem;
+  font-size: var(--type-title);
+}
+@media (min-width: 640px) {
+  .hero-cta {
+    width: 11em;
+    height: 2.5em;
+  }
+}
+.hero-cta svg.cta-svg-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-cta .cta-flood {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--duration-normal) var(--ease-plate);
+}
+.hero-cta:hover .cta-flood {
+  transform: scaleX(1);
+}
+.hero-cta-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--accent);
+  transition: color var(--duration-normal) var(--ease-plate);
+}
+.hero-cta:hover .hero-cta-inner { color: var(--surface-black); }
+.hero-cta-arrow {
+  width: 0.65em;
+  height: 0.5em;
+  transition: transform var(--duration-fast) var(--ease-entrance);
+}
+.hero-cta:hover .hero-cta-arrow { transform: translateX(0.25rem); }
+
+.hero-socials {
+  display: none;
+  justify-content: flex-end;
+  gap: 2rem;
+  font-size: var(--type-body);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+@media (min-width: 640px) {
+  .hero-socials { display: flex; }
+}
+@media (min-width: 1280px) {
+  .hero-socials { gap: 3.6875rem; }
+}
+.hero-socials a {
+  transition: color var(--duration-fast) var(--ease-entrance);
+}
+.hero-socials a:hover { color: var(--accent); }
+
+/* ==========================================================================
+   2. THE SEASON SO FAR
+   ========================================================================== */
+[data-season] {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  min-height: var(--season-h, 100lvh);
+  overflow: hidden;
+  background: var(--surface-black);
+  color: var(--foreground-on-dark);
+}
+@media (max-width: 1023px) {
+  [data-season] {
+    --gutter-min: 32px;
+    --type-min: 13px;
+    --copy-min-size: 17px;
+    --copy-min-w: 15rem;
+    --head-min: 6.6667cqw;
+    --plate-w: 277px;
+    --plate-h: 78px;
+    --plate-cell: 83px;
+    --plate-badge-gap: 11px;
+    --plate-globe-w: 37px;
+    --plate-globe-h: 23px;
+    --plate-stats-left: 16px;
+    --plate-stats-gap: 8px;
+    --plate-eyebrow: 12px;
+    --plate-body: 14px;
+  }
+}
+@media (max-width: 639px) {
+  [data-season] {
+    --head-min: 40px;
+    --head-air: 20px;
+    --season-h: 680px;
+  }
+}
+
+.season-stage-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .season-stage-frame {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+  }
+}
+.season-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 800px;
+  transform-origin: top left;
+}
+.season-map-box {
+  position: absolute;
+  left: 0;
+  top: -4.559px;
+  width: 1438.43px;
+  height: 809.11px;
+}
+.season-dots-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.season-map-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.season-trace-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 800px;
+  pointer-events: none;
+}
+
+.chequered-dissolve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 34svh;
+  pointer-events: none;
+  z-index: 10;
+}
+@media (max-width: 639px) {
+  .season-dissolve { z-index: 0; }
+}
+
+.season-copy-col {
+  position: relative;
+  z-index: 5;
+  min-height: var(--season-h, 100lvh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4rem;
+  padding: 4.8611cqw 1.5rem 2rem;
+}
+@media (min-width: 640px) {
+  .season-copy-col {
+    --season-gutter: max(2.2222cqw, var(--gutter-min, 0px));
+    padding: 4.8611cqw var(--season-gutter) var(--season-gutter);
+  }
+}
+
+.season-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--accent);
+  font-size: max(3.8194cqw, var(--head-min, 0px));
+}
+.season-heading-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.season-heading .text-reveal {
+  justify-content: flex-start;
+  column-gap: 0.22em;
+}
+.season-dot {
+  color: var(--foreground-on-dark);
+  opacity: 0;
+}
+.season-rule {
+  width: 1.6667cqw;
+  min-width: 18px;
+  height: 0.1389cqw;
+  min-height: 2px;
+  background: var(--accent);
+  margin-top: max(1.9444cqw, var(--head-air, 0px));
+  transform-origin: left;
+  opacity: 0;
+  transform: scaleX(0);
+}
+.season-intro {
+  margin-top: max(2.0833cqw, var(--head-air, 0px));
+  width: max(16.1111cqw, var(--copy-min-w, 0px));
+  font-size: max(1.25cqw, var(--copy-min-size, 0px));
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.season-intro .text-reveal { column-gap: 0.22em; }
+
+/* Standings Plate */
+.season-plate {
+  align-self: flex-end;
+  position: relative;
+  width: var(--plate-w, 19.2361cqw);
+  height: var(--plate-h, 5.4167cqw);
+  display: grid;
+  grid-template-columns: var(--plate-cell, 5.7639cqw) 1fr;
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+.season-plate-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.season-badge-cell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--plate-badge-gap, 0.7639cqw);
+}
+.season-globe {
+  width: var(--plate-globe-w, 2.5694cqw);
+  height: var(--plate-globe-h, 1.5972cqw);
+}
+.season-f1-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-size: var(--plate-eyebrow, max(0.8333cqw, var(--type-min, 0px)));
+  line-height: 0.72;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.season-f1-row .text-reveal { column-gap: 0; }
+.season-f1-year { color: var(--accent); }
+
+.season-stats-cell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: var(--plate-stats-left, 1.1111cqw);
+  gap: var(--plate-stats-gap, 0.5556cqw);
+  text-transform: uppercase;
+  line-height: 0.72;
+  font-size: var(--plate-body, max(0.9722cqw, var(--type-min, 0px)));
+}
+.season-stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+.season-stat-row dt { color: var(--accent); font-weight: 700; }
+.season-stat-row dd { color: var(--foreground-on-dark); flex: 1; }
+.season-stat-row .text-reveal { column-gap: 0.25em; }
+.season-stat-row dt .text-reveal { column-gap: 0; }
+
+/* ==========================================================================
+   3. FROM KARTS TO F1 (TIMELINE)
+   ========================================================================== */
+[data-timeline] {
+  --gutter: max(2.2222cqw, var(--gutter-min, 0px));
+  --bottom-pad: 10.4167cqw;
+  --bottom-pad-narrow: 5cqw;
+  --top-pad: 11.7361cqw;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: var(--surface-black);
+  color: var(--foreground-on-dark);
+  padding-bottom: var(--bottom-pad);
+  z-index: 20;
+}
+@media (max-width: 1279px) {
+  [data-timeline] { --bottom-pad: var(--bottom-pad-narrow); }
+}
+@media (max-width: 1023px) {
+  [data-timeline] {
+    overflow-x: clip;
+    --copy-min-size: 17px;
+    --head-min: 6.6667cqw;
+    --head-w-min: 82cqw;
+    --year-min: 30px;
+    --copy-min-w: 200px;
+    --top-pad-extra: 16cqw;
+    --head-top: var(--bottom-pad);
+  }
+}
+@media (min-width: 640px) {
+  [data-timeline] { --copy-max-w: 26.9444cqw; }
+}
+@media (max-width: 639px) {
+  [data-timeline] {
+    --head-min: 40px;
+    --top-pad-extra: 15cqw;
+    --copy-min-w: 320px;
+    --gutter-min: 24px;
+    --head-top: var(--gutter);
+  }
+}
+
+.timeline-dissolve { z-index: 30; }
+@media (max-width: 639px) {
+  .timeline-dissolve { z-index: 0; }
+}
+
+.timeline-inner {
+  position: relative;
+  width: 100%;
+  padding-top: calc(var(--top-pad) + var(--top-pad-extra, 0px));
+}
+@media (max-width: 639px) {
+  .timeline-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+.timeline-heading {
+  position: absolute;
+  z-index: 20;
+  top: var(--head-top, var(--gutter));
+  right: var(--gutter);
+  width: max(20.3472cqw, var(--head-w-min, 0px));
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--accent);
+  font-size: max(3.8194cqw, var(--head-min, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.timeline-heading-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+}
+.timeline-heading .text-reveal { column-gap: 0.22em; }
+.timeline-dot {
+  color: var(--foreground-on-dark);
+  opacity: 0;
+}
+@media (max-width: 1023px) {
+  .timeline-heading {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    align-items: center;
+    text-align: center;
+  }
+  .timeline-heading-line { justify-content: center; }
+}
+@media (max-width: 639px) {
+  .timeline-heading {
+    left: var(--gutter);
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.28em;
+    align-items: baseline;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+.timeline-rail {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 1.1111cqw;
+  top: var(--rail-top, 0px);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .timeline-rail { display: block; }
+}
+@media (max-width: 1023px) {
+  .timeline-rail { --rail-top: calc(11.7361cqw + var(--top-pad-extra, 0px)); }
+}
+.timeline-rail svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.timeline-rows {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+@media (max-width: 639px) {
+  .timeline-rows { gap: 2.5rem; }
+}
+
+.timeline-row {
+  position: relative;
+  width: 100%;
+  transition: opacity var(--duration-plate) var(--ease-plate);
+}
+.timeline-row[data-frame="centre"] { height: 32.0833cqw; }
+.timeline-row[data-frame="side"]   { height: 15.0694cqw; }
+@media (max-width: 639px) {
+  .timeline-row[data-frame="centre"],
+  .timeline-row[data-frame="side"] {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+@media (hover: hover) {
+  [data-timeline].has-plate-hover .timeline-row:not(.is-hovered) {
+    opacity: 0.3;
+  }
+}
+
+.timeline-plate-parallax {
+  position: absolute;
+  inset-y: 0;
+  top: 0;
+  bottom: 0;
+}
+.timeline-row[data-frame="centre"] .timeline-plate-parallax {
+  width: 49.3056cqw;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.timeline-row[data-frame="side"][data-align="left"] .timeline-plate-parallax {
+  width: 23.1250cqw;
+  left: var(--gutter);
+}
+.timeline-row[data-frame="side"][data-align="right"] .timeline-plate-parallax {
+  width: 23.1250cqw;
+  right: var(--gutter);
+}
+@media (max-width: 639px) {
+  .timeline-row .timeline-plate-parallax {
+    position: relative;
+    inset-y: auto;
+    top: auto !important;
+    bottom: auto;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 82% !important;
+    aspect-ratio: 710 / 462;
+  }
+  .timeline-row:nth-child(odd) .timeline-plate-parallax  { margin-right: auto; }
+  .timeline-row:nth-child(even) .timeline-plate-parallax { margin-left: auto; }
+}
+
+.timeline-plate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.timeline-plate-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--timeline-fill);
+  clip-path: url(#timeline-plate-clip);
+  transition: inset var(--duration-plate) var(--ease-plate);
+}
+@media (hover: hover) {
+  .timeline-plate:hover .timeline-plate-fill {
+    inset: 5%;
+  }
+}
+.timeline-photo-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  top: -10%;
+}
+.timeline-photo-slot img {
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  object-position: top;
+}
+.timeline-plate-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.timeline-year {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--accent);
+  font-size: max(2.5000cqw, var(--year-min, 0px));
+}
+.timeline-year .text-reveal { column-gap: 0; }
+@media (max-width: 639px) {
+  .timeline-year {
+    position: relative;
+    left: auto;
+    top: -28.8cqw !important;
+    transform: none;
+    height: 0;
+    width: 82%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+  }
+  .timeline-row:nth-child(odd) .timeline-year  { margin-right: auto; }
+  .timeline-row:nth-child(even) .timeline-year { margin-left: auto; }
+}
+
+.timeline-copy {
+  position: absolute;
+  left: 70.8333cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  pointer-events: none;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--foreground-on-dark);
+  font-size: max(1.2500cqw, var(--copy-min-size, 0px));
+}
+.timeline-copy-inner {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+@media (max-width: 639px) {
+  .timeline-copy {
+    position: relative;
+    left: auto;
+    top: auto !important;
+    transform: none;
+    width: min(100%, var(--copy-min-w, 320px)) !important;
+  }
+}
+
+/* ==========================================================================
+   4. FROM THE PADDOCK
+   ========================================================================== */
+[data-paddock] {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  min-height: var(--block-h, 100lvh);
+  width: 100%;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  --u: var(--panel-u, 0.069444cqw);
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  [data-paddock] {
+    --type-min: 13px;
+    --copy-min-size: 17px;
+    --stats-row-min: 42px;
+    --fig-cap: 118.75cqw;
+    --fig-x-override: 65.7%;
+    --cta-h: 50px;
+    --band-scale: 1.75;
+    --cal-spread: 1.75;
+    --cal-mark-drop: 8cqw;
+    --cal-card-drop: 1.3cqw;
+    --panel-u: 1px;
+    --stats-rule-top: 16px;
+    --stats-rule-bottom: 11px;
+    --stats-frame-drop: 0px;
+    --stats-drop: 2.86cqw;
+    --stats-col-w: 170px;
+    --intro-min-w: 280px;
+
+    --stats-left: calc(2.2222cqw + 13px);
+    --stats-frame-left: 2.2222cqw;
+    --stats-frame-right: calc(2.2222cqw + 195px);
+    --stats-bracket-stretch: calc(var(--u) * -62);
+
+    --meet-frame-left: calc(100% - 2.2222cqw - 131px);
+    --meet-frame-right: calc(100% - 2.2222cqw);
+    --meet-frame-top: 2.8646cqw;
+    --meet-frame-bottom: calc(2.8646cqw + 73px);
+    --meet-left: calc(100% - 2.2222cqw - 118px);
+    --meet-top: calc(2.8646cqw + 11px);
+
+    --bracket-drop: 1.7cqw;
+    --bracket-stretch: 5.9cqw;
+  }
+}
+@media (max-width: 639px) {
+  [data-paddock] {
+    --type-min: 13px;
+    --copy-min-size: 17px;
+    --block-h: 1062px;
+    --intro-bottom: 139px;
+    --head-left: 24px;
+    --intro-left: 24px;
+    --head-top: 24px;
+    --intro-min-w: 320px;
+    --intro-gap: 24px;
+    --band-fade: 60px;
+    --cta-h: 50px;
+    --panel-u: 1px;
+    --fig-cap: 599px;
+    --fig-x-override: 48.5%;
+    --fig-lift: 328px;
+    --band-scale: 8.48;
+    --cal-card-w: 100%;
+    --head-min: 40px;
+  }
+}
+
+.contours-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+.paddock-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(11.7361cqw * var(--band-scale, 1));
+  background: var(--surface-black);
+}
+
+.paddock-portrait-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.paddock-portrait-img {
+  position: absolute;
+  bottom: var(--fig-lift, 0px);
+  left: var(--fig-x-override, 65.6917%);
+  transform: translateX(-50%);
+  height: min(calc(102.0363% * var(--fig-fit, 1)), var(--fig-cap, 100000px));
+  width: auto;
+  aspect-ratio: 1.15881;
+  object-fit: cover;
+  user-select: none;
+}
+.paddock-melt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  height: calc(11.7361cqw * var(--band-scale, 1));
+  background: linear-gradient(to bottom, rgb(9 10 11 / 0) 0%, var(--surface-black) var(--band-fade, 38.685%));
+  pointer-events: none;
+}
+
+.paddock-dissolve { z-index: 30; }
+@media (max-width: 639px) {
+  .paddock-dissolve { z-index: 0; }
+}
+
+.paddock-heading {
+  position: absolute;
+  z-index: 20;
+  left: var(--head-left, 2.2222cqw);
+  top: var(--head-top, 2.2222cqw);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--foreground);
+  font-size: max(max(6.6667cqw, var(--type-min, 0px)), var(--head-min, 0px));
+}
+.paddock-heading-line { display: flex; align-items: baseline; }
+.paddock-heading .text-reveal { column-gap: 0.22em; }
+.paddock-dot { color: var(--accent); opacity: 0; }
+
+.paddock-intro-col {
+  position: absolute;
+  z-index: 20;
+  left: var(--intro-left, 2.2222cqw);
+  bottom: var(--intro-bottom, calc(11.7361cqw * var(--band-scale, 1) + 2.2222cqw));
+  width: max(23.4722cqw, var(--intro-min-w, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--intro-gap, 2.7778cqw);
+}
+.paddock-report {
+  text-transform: uppercase;
+  line-height: 1.1;
+  font-size: max(1.25cqw, var(--copy-min-size, 0px));
+}
+.paddock-report .text-reveal { column-gap: 0.22em; }
+@media (max-width: 639px) {
+  .paddock-report { color: var(--foreground-on-dark); }
+}
+.paddock-cta-wrap {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+/* Chamfered CTA (Paddock & Footer) */
+.chamfer-cta {
+  --h: var(--cta-h, 3.4722cqw);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--h);
+  width: calc(var(--h) * 4.34);
+}
+.chamfer-cta--footer {
+  width: var(--cta-w, calc(var(--h) * 5.5));
+}
+.chamfer-cta svg.cta-svg-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.chamfer-cta .cta-flood {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--duration-normal) var(--ease-plate);
+}
+.chamfer-cta:hover .cta-flood { transform: scaleX(1); }
+.chamfer-cta-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--h) * 24 / 50);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--h) * 32 / 50);
+  font-size: calc(var(--h) * 20 / 50);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: color var(--duration-normal) var(--ease-plate);
+}
+.chamfer-cta:hover .chamfer-cta-inner { color: var(--surface-black); }
+.chamfer-cta-arrow {
+  width: calc(var(--h) * 13.71 / 50);
+  height: calc(var(--h) * 10.71 / 50);
+  transition: transform var(--duration-fast) var(--ease-entrance);
+}
+.chamfer-cta:hover .chamfer-cta-arrow { transform: translateX(0.25rem); }
+
+/* Paddock Right Panels (hidden below sm) */
+.paddock-panels {
+  display: none;
+}
+@media (min-width: 640px) {
+  .paddock-panels { display: block; }
+}
+.paddock-panel-brackets {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+}
+.paddock-bracket {
+  position: absolute;
+  width: calc(var(--u) * 10);
+  height: calc(var(--u) * 10);
+  color: var(--foreground);
+  transition: left var(--duration-plate) var(--ease-plate), top var(--duration-plate) var(--ease-plate);
+}
+.paddock-bracket--tl {
+  left: calc(var(--f-left) - var(--bracket-spread, 0px));
+  top: calc(var(--f-top) - var(--bracket-spread, 0px));
+  transform: rotate(270deg);
+}
+.paddock-bracket--tr {
+  left: calc(var(--f-right) - var(--u) * 10 + var(--bracket-spread, 0px));
+  top: calc(var(--f-top) - var(--bracket-spread, 0px));
+  transform: rotate(0deg);
+}
+.paddock-bracket--br {
+  left: calc(var(--f-right) - var(--u) * 10 + var(--bracket-spread, 0px));
+  top: calc(var(--f-bottom) - var(--u) * 10 + var(--bracket-spread, 0px) + var(--f-stretch, 0px));
+  transform: rotate(90deg);
+}
+.paddock-bracket--bl {
+  left: calc(var(--f-left) - var(--bracket-spread, 0px));
+  top: calc(var(--f-bottom) - var(--u) * 10 + var(--bracket-spread, 0px) + var(--f-stretch, 0px));
+  transform: rotate(180deg);
+}
+
+.paddock-meet-brackets {
+  --f-left: var(--meet-frame-left, calc(100% - 2.2222cqw - var(--u) * 218));
+  --f-right: var(--meet-frame-right, calc(100% - 2.2222cqw));
+  --f-top: var(--meet-frame-top, calc(var(--u) * 32));
+  --f-bottom: var(--meet-frame-bottom, calc(var(--u) * 105));
+  inset: 0;
+}
+.paddock-meet-col {
+  position: absolute;
+  z-index: 20;
+  left: var(--meet-left, calc(100% - 2.2222cqw - var(--u) * 205));
+  top: var(--meet-top, calc(var(--u) * 43));
+  width: calc(var(--u) * 193);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 14);
+  text-transform: uppercase;
+  line-height: 0.9;
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+.paddock-meet-col dt { font-weight: 700; }
+
+.paddock-stats-brackets {
+  --f-left: var(--stats-frame-left, calc(100% - 2.2222cqw - var(--u) * 218));
+  --f-right: var(--stats-frame-right, calc(100% - 2.2222cqw));
+  --f-top: calc(var(--u) * 137 + var(--stats-drop, 0px) + var(--stats-frame-drop, 0px));
+  --f-bottom: calc(var(--u) * 535 + var(--stats-drop, 0px) + var(--stats-frame-drop, 0px));
+  --f-stretch: var(--stats-bracket-stretch, 0px);
+  inset: 0;
+}
+.paddock-stats-col {
+  position: absolute;
+  z-index: 20;
+  left: var(--stats-left, calc(100% - 2.2222cqw - var(--u) * 205));
+  top: calc(var(--u) * 147 + var(--stats-drop, 0px));
+  width: var(--stats-col-w, calc(var(--u) * 193));
+}
+.paddock-stat-row {
+  height: var(--stats-row-min, calc(var(--u) * 58));
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 24);
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+.paddock-stat-icon {
+  width: calc(var(--u) * 31);
+  height: calc(var(--u) * 31);
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.paddock-stat-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+}
+.paddock-stat-label {
+  font-size: calc(var(--u) * 12);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: calc(var(--u) * -0.48);
+  color: var(--foreground-muted);
+  white-space: nowrap;
+}
+.paddock-stat-val {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--u) * 38);
+  line-height: 0.72;
+  letter-spacing: calc(var(--u) * -3.04);
+  color: var(--foreground);
+}
+.paddock-stat-val .text-reveal { column-gap: 0; }
+.paddock-stat-rule {
+  height: 1px;
+  background: var(--foreground-muted);
+  margin-top: var(--stats-rule-top, calc(var(--u) * 24));
+  margin-bottom: var(--stats-rule-bottom, calc(var(--u) * 23));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Calendar Strip */
+.paddock-calendar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: calc(11.7361cqw * var(--band-scale, 1));
+}
+.cal-desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+@media (min-width: 640px) {
+  .cal-desktop { display: block; }
+}
+.cal-connector {
+  position: absolute;
+  top: calc(9.1319cqw + var(--cal-mark-drop, 0px));
+  height: 1px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--foreground-on-dark-muted) 0 0.4861cqw,
+    transparent 0.4861cqw 0.7951cqw
+  );
+}
+.cal-card {
+  position: absolute;
+  top: calc(2.9861cqw + var(--cal-card-drop, 0px));
+  width: var(--cal-card-w, auto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  gap: max(0.8333cqw, var(--type-min, 0px));
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+.cal-round {
+  font-size: max(0.8333cqw, var(--type-min, 0px));
+  letter-spacing: -0.0167cqw;
+  line-height: 0.9;
+  color: var(--foreground-on-dark-muted);
+}
+.cal-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--foreground-on-dark);
+  font-size: max(max(1.25cqw, var(--type-min, 0px)), var(--copy-min-size, 0px));
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.3em);
+}
+.cal-date {
+  font-size: max(0.9722cqw, var(--type-min, 0px));
+  letter-spacing: -0.0194cqw;
+  line-height: 0.9;
+  color: var(--foreground-on-dark-muted);
+}
+.cal-card[data-live="true"] .cal-round,
+.cal-card[data-live="true"] .cal-date {
+  color: var(--accent);
+}
+
+.cal-marker {
+  position: absolute;
+  top: calc(8.7500cqw + var(--cal-mark-drop, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+.cal-marker-res {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(0.8333cqw, var(--type-min, 0px));
+  text-transform: uppercase;
+  color: var(--foreground-on-dark);
+  line-height: 0.9;
+}
+.cal-marker-svg {
+  width: 0.7639cqw;
+  height: 0.7639cqw;
+  min-width: 11px;
+  min-height: 11px;
+  overflow: visible;
+}
+
+.cal-live-brackets {
+  --bracket-spread: 0px;
+  --f-left: calc(50% + (-3.5417cqw) * var(--cal-spread, 1));
+  --f-right: calc(50% + (4.2361cqw) * var(--cal-spread, 1));
+  --f-top: calc(2.2222cqw + var(--bracket-drop, 0px));
+  --f-bottom: calc(7.8472cqw + var(--bracket-drop, 0px));
+  --f-stretch: var(--bracket-stretch, 0px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.paddock-calendar.is-live-hovered .cal-live-brackets {
+  --bracket-spread: 0.3472cqw;
+}
+.cal-live-brackets .paddock-bracket {
+  width: 0.6944cqw;
+  height: 0.6944cqw;
+  color: var(--accent);
+  --u: 0.069444cqw;
+}
+.cal-live-brackets .paddock-bracket--tl {
+  left: calc(var(--f-left) - var(--bracket-spread));
+  top: calc(var(--f-top) - var(--bracket-spread));
+}
+.cal-live-brackets .paddock-bracket--tr {
+  left: calc(var(--f-right) - 0.6944cqw + var(--bracket-spread));
+  top: calc(var(--f-top) - var(--bracket-spread));
+}
+.cal-live-brackets .paddock-bracket--br {
+  left: calc(var(--f-right) - 0.6944cqw + var(--bracket-spread));
+  top: calc(var(--f-bottom) - 0.6944cqw + var(--bracket-spread) + var(--f-stretch));
+}
+.cal-live-brackets .paddock-bracket--bl {
+  left: calc(var(--f-left) - var(--bracket-spread));
+  top: calc(var(--f-bottom) - 0.6944cqw + var(--bracket-spread) + var(--f-stretch));
+}
+
+/* Calendar Phone Grid (< 640) */
+.cal-phone {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 1.5rem 4%;
+  gap: 0.75rem 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+@media (min-width: 640px) {
+  .cal-phone { display: none; }
+}
+.cal-phone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+.cal-phone-card[data-live="true"] .cal-round,
+.cal-phone-card[data-live="true"] .cal-date {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   5. KEEP PUSHING FORWARD (FOOTER)
+   ========================================================================== */
+[data-footer] {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  min-height: var(--foot-h, 100lvh);
+  width: 100%;
+  overflow: hidden;
+  background: var(--accent);
+}
+@media (max-width: 1023px) {
+  [data-footer] {
+    --type-min: 13px;
+    --foot-bottom-min: 5cqw;
+    --head-min: 6.6667cqw;
+    --head-w-min: 44cqw;
+    --foot-head-min: 6.6667cqw;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  [data-footer] {
+    --foot-h: 104cqw;
+    --fig-scale: 0.87;
+    --fig-shift: 3%;
+    --logo-w: 106px;
+    --logo-h: 24px;
+    --nav-size: 36px;
+    --nav-gap: 12px;
+    --nav-row: 34px;
+    --cta-left: 50%;
+    --cta-shift: -50%;
+    --foot-copy-min: 200px;
+    --cta-h: 50px;
+  }
+}
+@media (max-width: 639px) {
+  [data-footer] {
+    --foot-gutter: 24px;
+    --foot-h: 680px;
+    --nav-mid: 282px;
+    --cta-bottom: 73px;
+    --social-bottom: 151px;
+    --social-left: 24px;
+    --social-right: auto;
+    --social-min-w: auto;
+    --logo-w: 106px;
+    --logo-h: 24px;
+    --nav-size: 30px;
+    --nav-gap: 18px;
+    --nav-row: auto;
+    --nav-w: calc(100cqw - 48px);
+    --cta-left: 24px;
+    --cta-w: calc(100cqw - 48px);
+    --foot-head-left: 24px;
+    --foot-head-right: auto;
+    --foot-head-top: 78px;
+    --cta-h: 50px;
+    --foot-copy-min: 212px;
+    --foot-head-min: 40px;
+    --head-w-min: 240px;
+  }
+}
+
+.footer-panel {
+  position: absolute;
+  inset: 1.1111cqw;
+  overflow: hidden;
+  background: var(--surface-black);
+  color: var(--foreground-on-dark);
+}
+
+.footer-figure-group {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transform-origin: bottom;
+  transform: translateX(var(--fig-shift, 0)) scale(var(--fig-scale, 1));
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .footer-figure-group { display: block; }
+}
+.footer-figure-parallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  top: 4.1667cqw;
+}
+.footer-body-img {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: -1.225%;
+  height: 96.078%;
+  aspect-ratio: 1.15902;
+  transform: translateX(-50%);
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 69%, black 72%);
+  mask-image: linear-gradient(to bottom, transparent 69%, black 72%);
+}
+.footer-helmet-img {
+  position: absolute;
+  z-index: 11;
+  left: 50%;
+  top: 1.25%;
+  height: 83.364%;
+  aspect-ratio: 1.5;
+  transform: translateX(-50%);
+  object-fit: cover;
+}
+
+.footer-logo {
+  position: absolute;
+  z-index: 20;
+  left: var(--foot-gutter, 2.2222cqw);
+  top: var(--foot-gutter, 2.2222cqw);
+  width: var(--logo-w, 7.3611cqw);
+  height: var(--logo-h, 1.6667cqw);
+  background: var(--accent);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0;
+}
+
+.footer-heading {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: var(--foot-head-top, var(--foot-gutter, 2.2222cqw));
+  right: var(--foot-head-right, var(--foot-gutter, 2.2222cqw));
+  left: var(--foot-head-left, auto);
+  width: max(25.6944cqw, var(--head-w-min, 0px));
+  font-size: max(3.8194cqw, var(--foot-head-min, 0px));
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--accent);
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+@media (min-width: 640px) {
+  .footer-heading { display: flex; }
+}
+.footer-heading-line { display: flex; align-items: baseline; justify-content: flex-end; }
+.footer-heading .text-reveal { column-gap: 0.22em; }
+.footer-dot { color: var(--foreground-on-dark); opacity: 0; }
+
+.footer-nav {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  margin-left: var(--foot-gutter, 2.2222cqw);
+  top: var(--nav-mid, 50%);
+  transform: translateY(-50%);
+  width: var(--nav-w, 10.9722cqw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nav-gap, max(0.8333cqw, var(--type-min, 0px)));
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: var(--nav-size, max(2.5000cqw, var(--type-min, 0px)));
+  color: var(--foreground-on-dark);
+}
+.footer-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: max-content;
+  height: var(--nav-row, max(2.3611cqw, var(--type-min, 0px)));
+  transition: color var(--duration-fast) var(--ease-entrance);
+}
+.footer-nav-link:hover { color: var(--accent); }
+.footer-nav-link .text-reveal {
+  column-gap: 0.2em;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.footer-nav-arrow {
+  display: none;
+  width: 0.875rem;
+  height: 0.75rem;
+  color: var(--accent);
+}
+@media (max-width: 639px) {
+  .footer-nav-link {
+    width: 100%;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.15);
+  }
+  .footer-nav-arrow { display: block; }
+}
+
+.footer-copy {
+  position: absolute;
+  z-index: 20;
+  left: var(--foot-gutter, 2.2222cqw);
+  bottom: max(2.2222cqw, var(--foot-bottom-min, 0px));
+  width: max(max(15.2778cqw, var(--type-min, 0px)), var(--foot-copy-min, 0px));
+  font-size: max(0.9722cqw, var(--type-min, 0px));
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--foreground-on-dark-faint);
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+.footer-cta-wrap {
+  position: absolute;
+  z-index: 20;
+  left: var(--cta-left, 40.4861cqw);
+  transform: translateX(var(--cta-shift, 0)) translateY(0.75rem);
+  bottom: var(--cta-bottom, max(2.2222cqw, var(--foot-bottom-min, 0px)));
+  opacity: 0;
+}
+
+.footer-socials {
+  position: absolute;
+  z-index: 20;
+  left: var(--social-left, auto);
+  right: var(--social-right, var(--foot-gutter, 2.2222cqw));
+  bottom: var(--social-bottom, max(2.2222cqw, var(--foot-bottom-min, 0px)));
+  width: max(max(14.3056cqw, var(--type-min, 0px)), var(--social-min-w, 0px));
+  font-size: max(0.9722cqw, var(--type-min, 0px));
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--foreground-on-dark);
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+.footer-socials a { transition: color var(--duration-fast) var(--ease-entrance); }
+.footer-socials a:hover { color: var(--accent); }
+
+/* Text Reveal Engine */
+.text-reveal {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+}
+.text-reveal-unit {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+.text-reveal[data-unit="letter"] .text-reveal-unit {
+  transform: translateY(0.3em);
+}
+</style>
+</head>
+<body>
+
+<div id="asset-error-banner" role="alert"></div>
+
+<main>
+  <div class="stack-container">
+    <!-- STACK LAYER 0: HERO -->
+    <div class="stack-pinned" style="z-index: 0;">
+      <div class="stack-inner">
+        <section data-hero aria-label="Hero">
+          <div class="hero-scene-wrap">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+
+          <!-- Subject fit box (below xl) -->
+          <div class="hero-fit-outer" aria-hidden="true">
+            <div class="hero-fit-box"></div>
+            <div class="hero-ramp-sub"></div>
+          </div>
+
+          <div class="hero-ramp" aria-hidden="true"></div>
+
+          <!-- Loading Veil -->
+          <div class="loading-veil" role="status" aria-label="Loading Grido1 Racing Systems">
+            <div class="veil-content">
+              <div class="veil-helmet-box" id="veil-helmet-box">
+                <div class="veil-helmet-shell"></div>
+                <div class="veil-helmet-fill" id="veil-helmet-fill"></div>
+              </div>
+              <p class="veil-name" id="veil-name">kimi antonelli</p>
+            </div>
+            <div class="veil-meter-track">
+              <div class="veil-meter-fill" id="veil-meter-fill"></div>
+            </div>
+          </div>
+
+          <!-- Hero Content -->
+          <div class="hero-content">
+            <header class="hero-masthead" id="hero-masthead">
+              <a href="/" class="hero-logo" aria-label="Grido1 Racing Systems">
+                <img data-src="hero/ui/grido1-logo.webp" alt="Grido1 Racing Systems" crossorigin="anonymous">
+              </a>
+              <nav class="hero-nav" aria-label="Primary">
+                <ul>
+                  <li><a href="/driver">Driver</a></li>
+                  <li><a href="/season">SEASON</a></li>
+                  <li><a href="/journal">journal</a></li>
+                  <li><a href="/next-race">next race</a></li>
+                  <li><a href="/store">store</a></li>
+                </ul>
+              </nav>
+              <a href="/garage" class="hero-garage">
+                <span aria-hidden="true">[ </span>Garage<span aria-hidden="true"> → ]</span>
+              </a>
+              <button type="button" class="hero-burger" id="hero-burger" aria-label="Open navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+              </button>
+            </header>
+
+            <div class="hero-middle">
+              <div class="hero-identity">
+                <p class="hero-driver-id" id="hero-driver-id">driver_012</p>
+                <h1 class="hero-name" id="hero-name" data-text="kimi antonelli">kimi antonelli</h1>
+                <ul class="hero-meta">
+                  <li class="hero-meta-row" data-hero-meta="0">
+                    <img data-src="hero/ui/flag-italy.webp" alt="Italy" style="width: 1.125rem; height: 0.75rem;" crossorigin="anonymous">
+                    <span>Italy</span>
+                  </li>
+                  <li class="hero-meta-row" data-hero-meta="1">
+                    <img data-src="hero/ui/icon-rookie.svg" alt="" aria-hidden="true" style="width: 1rem; height: 1rem;" crossorigin="anonymous">
+                    <span>rookie season_2026</span>
+                  </li>
+                  <li class="hero-meta-row" data-hero-meta="2">
+                    <img data-src="hero/ui/mercedes-logo.webp" alt="" aria-hidden="true" style="width: 0.875rem; height: 0.875rem;" crossorigin="anonymous">
+                    <span>Mercedes-AMG F1 Team</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div data-hero-panels id="hero-panels">
+                <!-- Panel 1: Next Race -->
+                <div class="bracket-panel">
+                  <svg class="panel-corner panel-corner--tr" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <svg class="panel-corner panel-corner--tl" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <svg class="panel-corner panel-corner--bl" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <svg class="panel-corner panel-corner--br" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <p class="panel-eyebrow">next race</p>
+                  <div class="next-race-body">
+                    <dl class="next-race-dl">
+                      <dt>belgian gp</dt>
+                      <dd>spa-francorchamps</dd>
+                      <dd><time datetime="2026-07-27">27 jul 2026</time></dd>
+                    </dl>
+                    <img data-hero-map data-src="hero/ui/circuit-spa.webp" alt="Spa-Francorchamps circuit layout" crossorigin="anonymous">
+                  </div>
+                </div>
+
+                <!-- Panel 2: Season Stats -->
+                <div class="bracket-panel">
+                  <svg class="panel-corner panel-corner--tr" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <svg class="panel-corner panel-corner--tl" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <svg class="panel-corner panel-corner--bl" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <svg class="panel-corner panel-corner--br" viewBox="0 0 10.5 10.5" fill="none" aria-hidden="true"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+                  <p class="panel-eyebrow">Season stats</p>
+                  <dl data-hero-stats>
+                    <div class="hero-stat-item">
+                      <dt>Races</dt>
+                      <dd data-hero-stat="0">12</dd>
+                    </div>
+                    <div class="hero-stat-item">
+                      <dt>Podiums</dt>
+                      <dd data-hero-stat="1">3</dd>
+                    </div>
+                    <div class="hero-stat-item">
+                      <dt>Points</dt>
+                      <dd data-hero-stat="2">118</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions" id="hero-actions">
+              <a href="/trailer" class="hero-trailer">
+                <img class="hero-trailer-icon" data-src="hero/ui/play-button.svg" alt="" aria-hidden="true" crossorigin="anonymous">
+                <span class="hero-trailer-text">
+                  <span class="hero-trailer-label">watch trailer</span>
+                  <span class="hero-trailer-dur">01:26</span>
+                </span>
+              </a>
+
+              <a href="/driver/kimi-antonelli" class="hero-cta">
+                <svg class="cta-svg-bg" viewBox="0 0 220 50" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <defs>
+                    <clipPath id="hero-cta-clip">
+                      <path d="M220 42L212.932 50H0V0H220V42Z"/>
+                    </clipPath>
+                  </defs>
+                  <path d="M220 42L212.932 50H0V0H220V42Z" fill="#0E0F14"/>
+                  <g clip-path="url(#hero-cta-clip)">
+                    <path class="cta-flood" d="M220 42L212.932 50H0V0H220V42Z" fill="var(--accent)"/>
+                  </g>
+                  <path d="M220 42L212.932 50H0V0H220V42Z" fill="none" stroke="var(--accent)" stroke-opacity="0.25"/>
+                  <path d="M205 49.5H213L219.5 42V36M212 0.5H219.5V7M8 0.5H0.5V7M7.5 49.5H0.5V42.5" stroke="var(--accent)"/>
+                </svg>
+                <span class="hero-cta-inner">
+                  <span>view profile</span>
+                  <svg class="hero-cta-arrow" viewBox="0 0 13.7071 10.7071" fill="none" aria-hidden="true">
+                    <path d="M0 5.35355H13M8 10.3536L13 5.35355L8 0.353553" stroke="currentColor"/>
+                  </svg>
+                </span>
+              </a>
+
+              <div class="hero-socials">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">inst</a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer">x</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">youtube</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="stack-shade"></div>
+    </div>
+
+    <!-- STACK LAYER 1: THE SEASON SO FAR -->
+    <div class="stack-pinned" style="z-index: 10;">
+      <div class="stack-inner">
+        <section data-season aria-label="The season so far">
+          <div class="season-stage-frame" id="season-stage-frame">
+            <div class="season-stage" id="season-stage">
+              <div class="season-map-box" id="season-map-box">
+                <canvas class="season-dots-canvas" id="season-dots-canvas" aria-hidden="true"></canvas>
+                <svg class="season-map-svg" id="season-map-svg" viewBox="0 0 2560 1440" overflow="visible" aria-hidden="true">
+                  <defs>
+                    <mask id="season-track-cut" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="4560" height="3440">
+                      <rect x="-1000" y="-1000" width="4560" height="3440" fill="white"/>
+                      <rect x="-18" y="-20" width="36" height="40" fill="black" transform="translate(822.96 921.57) rotate(144)"/>
+                    </mask>
+                    <mask id="season-lap-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="4560" height="3440">
+                      <rect x="-1000" y="-1000" width="4560" height="3440" fill="black"/>
+                      <path id="season-lap-mask-path" fill="none" stroke="white" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+                    </mask>
+                  </defs>
+                  <g id="grid"></g>
+                  <g id="track-group" mask="url(#season-track-cut)"></g>
+                  <g id="markers"></g>
+                </svg>
+              </div>
+              <canvas class="season-trace-canvas" id="season-trace-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+
+          <canvas class="chequered-dissolve season-dissolve" data-dissolve="light" aria-hidden="true"></canvas>
+
+          <div class="season-copy-col">
+            <div>
+              <h2 class="season-heading" id="season-heading">
+                <span class="season-heading-line" data-season-line="0">the season</span>
+                <span class="season-heading-line"><span data-season-line="1">so far</span><span class="season-dot" id="season-dot" aria-hidden="true">.</span></span>
+              </h2>
+              <div class="season-rule" id="season-rule" aria-hidden="true"></div>
+              <p class="season-intro" id="season-intro">Every race is a step forward. Here's how the season is shaping up.</p>
+            </div>
+
+            <div class="season-plate" id="season-plate">
+              <svg class="season-plate-bg" viewBox="0 0 277 78" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0.5 0.5H276.5V69L268 77.5H0.5Z" fill="var(--surface-black)" stroke="var(--accent)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+                <line x1="83" y1="0.5" x2="83" y2="77.5" stroke="var(--accent)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="season-badge-cell">
+                <svg class="season-globe" viewBox="0 0 37 23" fill="none" stroke="var(--accent)" stroke-width="1" aria-hidden="true">
+                  <ellipse cx="18.5" cy="11.5" rx="18" ry="11"/>
+                  <line x1="0.5" y1="11.5" x2="36.5" y2="11.5"/>
+                  <ellipse id="season-meridian" cx="18.5" cy="11.5" rx="18" ry="11"/>
+                </svg>
+                <div class="season-f1-row">
+                  <span data-plate-f1>F1</span>
+                  <span class="season-f1-year" data-plate-year>/ 2026</span>
+                </div>
+              </div>
+              <dl class="season-stats-cell">
+                <div class="season-stat-row">
+                  <dt data-plate-num="0">P1</dt>
+                  <dd data-plate-txt="0">in the championship</dd>
+                </div>
+                <div class="season-stat-row">
+                  <dt data-plate-num="1">6</dt>
+                  <dd data-plate-txt="1">wins</dd>
+                </div>
+                <div class="season-stat-row">
+                  <dt data-plate-num="2">9</dt>
+                  <dd data-plate-txt="2">podiums.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="stack-shade"></div>
+    </div>
+
+    <!-- STACK LAYER 2: FROM KARTS TO F1 (TIMELINE) -->
+    <div style="position: relative; z-index: 20;">
+      <section data-timeline aria-label="From karts to F1">
+        <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+          <defs>
+            <clipPath id="timeline-plate-clip" clipPathUnits="objectBoundingBox">
+              <path id="timeline-plate-clip-path"/>
+            </clipPath>
+          </defs>
+        </svg>
+
+        <canvas class="chequered-dissolve timeline-dissolve" data-dissolve="light" aria-hidden="true"></canvas>
+
+        <div class="timeline-inner" id="timeline-inner">
+          <h2 class="timeline-heading" id="timeline-heading">
+            <span class="timeline-heading-line" data-tl-line="0">from karts</span>
+            <span class="timeline-heading-line"><span data-tl-line="1">to f1</span><span class="timeline-dot" id="timeline-dot" aria-hidden="true">.</span></span>
+          </h2>
+
+          <div class="timeline-rail" id="timeline-rail" aria-hidden="true">
+            <svg id="timeline-rail-svg"></svg>
+          </div>
+
+          <div class="timeline-rows" id="timeline-rows"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 4. FROM THE PADDOCK -->
+  <section data-paddock aria-label="From the paddock">
+    <canvas class="contours-canvas" data-contours="paddock" aria-hidden="true"></canvas>
+    <div class="paddock-band" aria-hidden="true"></div>
+
+    <div class="paddock-portrait-layer" id="paddock-portrait-layer">
+      <img class="paddock-portrait-img" data-src="paddock/portrait.webp" alt="Kimi Antonelli in the paddock" crossorigin="anonymous">
+    </div>
+    <div class="paddock-melt" aria-hidden="true"></div>
+
+    <canvas class="chequered-dissolve paddock-dissolve" data-dissolve="dark" aria-hidden="true"></canvas>
+
+    <h2 class="paddock-heading" id="paddock-heading">
+      <span class="paddock-heading-line" data-pd-line="0">from the</span>
+      <span class="paddock-heading-line"><span data-pd-line="1">paddock</span><span class="paddock-dot" id="paddock-dot" aria-hidden="true">.</span></span>
+    </h2>
+
+    <div class="paddock-intro-col">
+      <p class="paddock-report" id="paddock-report">A composed drive through a difficult weekend secured another podium — and kept Kimi at the top of the championship.</p>
+      <div class="paddock-cta-wrap" id="paddock-cta-wrap">
+        <a href="/stories/hungarian-gp" class="chamfer-cta">
+          <svg class="cta-svg-bg" viewBox="0 0 217 50" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <defs>
+              <clipPath id="paddock-cta-clip">
+                <path d="M0.5 0.5H216.5V42L209 49.5H0.5Z"/>
+              </clipPath>
+            </defs>
+            <path d="M0.5 0.5H216.5V42L209 49.5H0.5Z" fill="var(--surface-black)" stroke="var(--accent)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <g clip-path="url(#paddock-cta-clip)">
+              <path class="cta-flood" d="M0.5 0.5H216.5V42L209 49.5H0.5Z" fill="var(--accent)"/>
+            </g>
+          </svg>
+          <span class="chamfer-cta-inner">
+            <span>read story</span>
+            <svg class="chamfer-cta-arrow" viewBox="0 0 13.7071 10.7071" fill="none" aria-hidden="true">
+              <path d="M0 5.35H13M8 10.35L13 5.35L8 0.35" stroke="currentColor"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Panels -->
+    <div class="paddock-panels">
+      <div class="paddock-panel-brackets paddock-meet-brackets" id="paddock-meet-brackets" aria-hidden="true">
+        <svg class="paddock-bracket paddock-bracket--tl" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+        <svg class="paddock-bracket paddock-bracket--tr" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+        <svg class="paddock-bracket paddock-bracket--br" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+        <svg class="paddock-bracket paddock-bracket--bl" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+      </div>
+      <dl class="paddock-meet-col" id="paddock-meet-col">
+        <dt>hungarian gp</dt>
+        <dd>silverstone</dd>
+        <dd>july 12, 2026</dd>
+      </dl>
+
+      <div class="paddock-panel-brackets paddock-stats-brackets" id="paddock-stats-brackets" aria-hidden="true">
+        <svg class="paddock-bracket paddock-bracket--tl" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+        <svg class="paddock-bracket paddock-bracket--tr" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+        <svg class="paddock-bracket paddock-bracket--br" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+        <svg class="paddock-bracket paddock-bracket--bl" viewBox="0 0 10.5 10.5" fill="none"><path d="M0 0.5H10V10.5" stroke="currentColor"/></svg>
+      </div>
+      <dl class="paddock-stats-col" id="paddock-stats-col"></dl>
+    </div>
+
+    <!-- Calendar Strip -->
+    <div class="paddock-calendar" id="paddock-calendar">
+      <div class="cal-desktop" id="cal-desktop"></div>
+      <div class="cal-phone" id="cal-phone"></div>
+    </div>
+  </section>
+
+  <!-- 5. KEEP PUSHING FORWARD (FOOTER) -->
+  <section data-footer aria-label="Footer">
+    <div class="footer-panel">
+      <canvas class="contours-canvas" data-contours="footer" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="footer-figure-group" aria-hidden="true">
+      <div class="footer-figure-parallax" id="footer-figure-parallax">
+        <img class="footer-body-img" data-src="footer/body.webp" alt="" crossorigin="anonymous">
+        <img class="footer-helmet-img" data-src="footer/helmet.webp" alt="Kimi Antonelli's helmet" crossorigin="anonymous">
+      </div>
+    </div>
+
+    <div class="footer-logo" id="footer-logo" role="img" aria-label="GRID01 Racing Systems"></div>
+
+    <h2 class="footer-heading" id="footer-heading">
+      <span class="footer-heading-line" data-ft-line="0">keep pushing</span>
+      <span class="footer-heading-line"><span data-ft-line="1">forward</span><span class="footer-dot" id="footer-dot" aria-hidden="true">.</span></span>
+    </h2>
+
+    <nav class="footer-nav" id="footer-nav" aria-label="Footer navigation"></nav>
+
+    <p class="footer-copy" id="footer-copy">© 2026 GRID01 Racing Systems. All rights reserved.</p>
+
+    <div class="footer-cta-wrap" id="footer-cta-wrap">
+      <a href="/legal" class="chamfer-cta chamfer-cta--footer">
+        <svg class="cta-svg-bg" viewBox="0 0 275 50" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="footer-cta-clip">
+              <path d="M0.5 0.5H274.5V41.165L266.165 49.5H0.5Z"/>
+            </clipPath>
+          </defs>
+          <path d="M0.5 0.5H274.5V41.165L266.165 49.5H0.5Z" fill="none" stroke="var(--accent)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <g clip-path="url(#footer-cta-clip)">
+            <path class="cta-flood" d="M0.5 0.5H274.5V41.165L266.165 49.5H0.5Z" fill="var(--accent)"/>
+          </g>
+        </svg>
+        <span class="chamfer-cta-inner">
+          <span>legal documents</span>
+          <svg class="chamfer-cta-arrow" viewBox="0 0 13.7071 10.7071" fill="none" aria-hidden="true">
+            <path d="M0 5.35H13M8 10.35L13 5.35L8 0.35" stroke="currentColor"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="footer-socials" id="footer-socials">
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">inst</a>
+      <a href="https://x.com" target="_blank" rel="noopener noreferrer">x</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">youtube</a>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import {
+  ACESFilmicToneMapping, Box3, BufferGeometry, Color, FrontSide, Group,
+  LinearMipmapLinearFilter, Matrix4, Mesh, MeshStandardMaterial,
+  PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping,
+  Scene, ShaderMaterial, SRGBColorSpace, Texture, TextureLoader,
+  Vector2, Vector3, WebGLRenderer
+} from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import Lenis from "lenis";
+
+const ASSET_BASE_URL = "https://storage.getlayers.ai/assets/kimi-04a9449ab2";
+const DRACO_DECODER_PATH = "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/libs/draco/gltf/";
+
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ============================================================================
+// ERROR BANNER
+// ============================================================================
+const errorBanner = document.getElementById("asset-error-banner");
+const failedUrls = new Set();
+const reportAssetError = (url) => {
+  if (failedUrls.has(url)) return;
+  failedUrls.add(url);
+  const line = document.createElement("div");
+  line.textContent = `FAILED TO LOAD ASSET: ${url}`;
+  errorBanner.appendChild(line);
+  errorBanner.classList.add("is-visible");
+};
+
+// Populate all data-src images & masks with error reporting
+for (const img of document.querySelectorAll("img[data-src]")) {
+  const url = `${ASSET_BASE_URL}/${img.dataset.src}`;
+  img.addEventListener("error", () => reportAssetError(url));
+  img.src = url;
+}
+const veilHelmetBox = document.getElementById("veil-helmet-box");
+const veilMaskUrl = `${ASSET_BASE_URL}/hero/ui/helmet-mask.png`;
+veilHelmetBox.style.webkitMaskImage = `url(${veilMaskUrl})`;
+veilHelmetBox.style.maskImage = `url(${veilMaskUrl})`;
+
+const footerLogoEl = document.getElementById("footer-logo");
+const footerLogoUrl = `${ASSET_BASE_URL}/footer/logo-mask.png`;
+footerLogoEl.style.webkitMaskImage = `url(${footerLogoUrl})`;
+footerLogoEl.style.maskImage = `url(${footerLogoUrl})`;
+
+// Pre-check mask images so failed load is visible
+for (const maskUrl of [veilMaskUrl, footerLogoUrl]) {
+  const probeImg = new Image();
+  probeImg.crossOrigin = "anonymous";
+  probeImg.onerror = () => reportAssetError(maskUrl);
+  probeImg.src = maskUrl;
+}
+
+// ============================================================================
+// ROOT FONT-SIZE RESIZE ABOVE 1920
+// ============================================================================
+const syncRootFontSize = () => {
+  if (window.innerWidth > 1920) {
+    document.documentElement.style.fontSize = `${(16 * window.innerWidth) / 1920}px`;
+  } else {
+    document.documentElement.style.fontSize = "";
+  }
+};
+syncRootFontSize();
+window.addEventListener("resize", syncRootFontSize, { passive: true });
+
+// ============================================================================
+// MOTION ENGINE: SHARED TICKER, SPRING SOLVER, TEXT REVEALS, SCROLL TRIGGERS
+// ============================================================================
+const subscribers = new Set();
+let rafId = null;
+
+const tick = (time) => {
+  if (subscribers.size === 0) {
+    rafId = null;
+    return;
+  }
+  const snapshot = Array.from(subscribers);
+  for (const sub of snapshot) {
+    if (!subscribers.has(sub)) continue;
+    const interval = sub.getFramerate();
+    if (sub.last === null || time - sub.last > interval) {
+      sub.last = time;
+      sub.callback(time);
+    }
+  }
+  if (subscribers.size > 0) {
+    rafId = requestAnimationFrame(tick);
+  } else {
+    rafId = null;
+  }
+};
+
+const subscribe = (callback, getFramerate = () => 0) => {
+  const entry = { callback, getFramerate, last: null };
+  subscribers.add(entry);
+  if (rafId === null) {
+    rafId = requestAnimationFrame(tick);
+  }
+  return () => {
+    subscribers.delete(entry);
+    if (subscribers.size === 0 && rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+};
+
+// Lenis registered first
+let lenis = null;
+if (!REDUCED_MOTION) {
+  lenis = new Lenis({ smoothWheel: true });
+  subscribe((time) => lenis.raf(time), () => 0);
+}
+
+// Spring configs
+const SPRINGS = {
+  REVEAL: { tension: 90, friction: 26 },
+  ROW: { tension: 170, friction: 24 },
+  ITEM: { tension: 170, friction: 24 },
+  SHEET: { tension: 190, friction: 26 },
+  FIGURE: { tension: 200, friction: 24 },
+  TYPE: { tension: 210, friction: 24 },
+  YEAR: { tension: 190, friction: 24 },
+  COPY: { tension: 110, friction: 26 },
+  COPY_FAST: { tension: 150, friction: 24 },
+  NAME: { tension: 190, friction: 24 },
+  VEIL: { tension: 70, friction: 24 },
+  CLEAR: { tension: 140, friction: 26 },
+  LABEL: { tension: 110, friction: 26 },
+  PROGRESS_WAIT: { tension: 10, friction: 30 },
+  PROGRESS_READY: { tension: 170, friction: 26 },
+  YEAR_SETTLE: { tension: 32, friction: 26 },
+  TRIGGER: { tension: 140, friction: 30 },
+};
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+/**
+ * Damped spring solver (mass = 1, 1ms substeps, 64ms frame cap).
+ */
+class Spring {
+  constructor(initialValue = 0, config = SPRINGS.REVEAL, precision = 0.001) {
+    this.value = initialValue;
+    this.target = initialValue;
+    this.velocity = 0;
+    this.config = { ...config };
+    this.precision = precision;
+    this.onUpdate = null;
+    this.onRest = null;
+    this._unsub = null;
+    this._lastTime = null;
+    this._delayTimer = null;
+  }
+
+  setConfig(config) {
+    this.config = { ...config };
+  }
+
+  setTarget(target, delayMs = 0) {
+    if (this._delayTimer !== null) {
+      clearTimeout(this._delayTimer);
+      this._delayTimer = null;
+    }
+    if (delayMs > 0 && !REDUCED_MOTION) {
+      this._delayTimer = setTimeout(() => {
+        this._delayTimer = null;
+        this._startToward(target);
+      }, delayMs);
+    } else {
+      this._startToward(target);
+    }
+  }
+
+  snap(val) {
+    if (this._delayTimer !== null) {
+      clearTimeout(this._delayTimer);
+      this._delayTimer = null;
+    }
+    this.value = val;
+    this.target = val;
+    this.velocity = 0;
+    this._stop();
+    this.onUpdate?.(val);
+  }
+
+  _startToward(target) {
+    this.target = target;
+    if (REDUCED_MOTION) {
+      this.value = target;
+      this.velocity = 0;
+      this.onUpdate?.(target);
+      this.onRest?.(target);
+      return;
+    }
+    if (this._isAtRest()) {
+      this.value = this.target;
+      this.velocity = 0;
+      this.onUpdate?.(this.value);
+      this.onRest?.(this.value);
+      return;
+    }
+    if (!this._unsub) {
+      this._lastTime = null;
+      this._unsub = subscribe((t) => this._step(t), () => 0);
+    }
+  }
+
+  _isAtRest() {
+    return (
+      Math.abs(this.velocity) < this.precision &&
+      Math.abs(this.target - this.value) < this.precision
+    );
+  }
+
+  _step(time) {
+    if (this._lastTime === null) {
+      this._lastTime = time;
+      return;
+    }
+    const elapsedMs = Math.min(64, Math.max(0, time - this._lastTime));
+    this._lastTime = time;
+    const steps = Math.max(1, Math.round(elapsedMs));
+    const dt = 0.001;
+    const { tension, friction } = this.config;
+
+    for (let i = 0; i < steps; i++) {
+      const force = tension * (this.target - this.value) - friction * this.velocity;
+      this.velocity += force * dt;
+      this.value += this.velocity * dt;
+    }
+
+    if (this._isAtRest()) {
+      this.value = this.target;
+      this.velocity = 0;
+      this._stop();
+      this.onUpdate?.(this.value);
+      this.onRest?.(this.value);
+    } else {
+      this.onUpdate?.(this.value);
+    }
+  }
+
+  _stop() {
+    if (this._unsub) {
+      this._unsub();
+      this._unsub = null;
+    }
+  }
+
+  destroy() {
+    if (this._delayTimer !== null) clearTimeout(this._delayTimer);
+    this._stop();
+  }
+}
+
+/**
+ * Plain tween driven by the shared ticker.
+ */
+const runTween = ({ duration, easing = (t) => t, loop = false, onUpdate, onComplete, isPaused = () => false }) => {
+  let startTime = null;
+  let pausedAt = null;
+  let pausedTotal = 0;
+  let unsub = null;
+
+  const step = (time) => {
+    if (isPaused()) {
+      if (pausedAt === null) pausedAt = time;
+      return;
+    }
+    if (pausedAt !== null) {
+      pausedTotal += time - pausedAt;
+      pausedAt = null;
+    }
+    if (startTime === null) startTime = time;
+    const elapsed = time - startTime - pausedTotal;
+    if (loop) {
+      const raw = ((elapsed % duration) + duration) % duration / duration;
+      onUpdate(easing(raw), raw);
+    } else {
+      const raw = clamp01(elapsed / Math.max(1, duration));
+      onUpdate(easing(raw), raw);
+      if (raw >= 1) {
+        unsub?.();
+        unsub = null;
+        onComplete?.();
+      }
+    }
+  };
+
+  if (REDUCED_MOTION && !loop) {
+    onUpdate(1, 1);
+    onComplete?.();
+    return () => {};
+  }
+
+  unsub = subscribe(step, () => 0);
+  return () => {
+    unsub?.();
+    unsub = null;
+  };
+};
+
+const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+
+/**
+ * In-view observation helper ("loop in view" + 10 frames tail, or once gate).
+ */
+const observeInView = (element, onEnter, { rootMargin = "0px", threshold = 0, once = true } = {}) => {
+  let triggered = false;
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        if (once && triggered) return;
+        triggered = true;
+        onEnter(true);
+        if (once) io.disconnect();
+      } else if (!once) {
+        onEnter(false);
+      }
+    }
+  }, { rootMargin, threshold });
+  io.observe(element);
+  return () => io.disconnect();
+};
+
+/**
+ * Mode-aware spring controller for elements (once / always / forward).
+ */
+class RevealController {
+  constructor(element, { mode = "forward", config = SPRINGS.REVEAL, delayIn = 0, onUpdate }) {
+    this.element = element;
+    this.mode = mode;
+    this.delayIn = delayIn;
+    this.spring = new Spring(0, config, 0.001);
+    this.spring.onUpdate = onUpdate;
+    this.active = false;
+    this.hasPlayed = false;
+    this.scrolledDown = false;
+  }
+
+  setEnabled(enabled) {
+    if (this.mode === "once") {
+      if (enabled && !this.hasPlayed) {
+        this.hasPlayed = true;
+        this.active = true;
+        this.spring.setTarget(1, this.delayIn);
+      }
+      return;
+    }
+    if (this.mode === "forward") {
+      if (enabled) {
+        this.active = true;
+        this.spring.setTarget(1, this.delayIn);
+      } else {
+        const rect = this.element.getBoundingClientRect();
+        this.scrolledDown = rect.top <= 0;
+        if (!this.scrolledDown) {
+          this.active = false;
+          this.spring.setTarget(0, 0);
+        }
+      }
+      return;
+    }
+    this.active = enabled;
+    this.spring.setTarget(enabled ? 1 : 0, enabled ? this.delayIn : 0);
+  }
+}
+
+/**
+ * Text reveal splitter (words or letters) with accessible hidden string.
+ */
+const createTextReveal = (el, {
+  unit = "word",
+  stagger = 30,
+  delayIn = 0,
+  config = SPRINGS.REVEAL,
+  mode = "forward",
+  columnGap = null,
+} = {}) => {
+  const text = el.dataset.text || el.textContent.trim();
+  el.textContent = "";
+
+  const sr = document.createElement("span");
+  sr.className = "sr-only";
+  sr.textContent = text;
+  el.appendChild(sr);
+
+  const container = document.createElement("span");
+  container.className = "text-reveal";
+  container.dataset.unit = unit;
+  container.setAttribute("aria-hidden", "true");
+  if (columnGap !== null) container.style.columnGap = columnGap;
+
+  const items = unit === "letter" ? Array.from(text) : text.split(/\s+/);
+  const startY = unit === "letter" ? 0.3 : 0.35;
+  const controllers = [];
+
+  items.forEach((token, i) => {
+    const span = document.createElement("span");
+    span.className = "text-reveal-unit";
+    span.textContent = token === " " ? "\u00A0" : token;
+    container.appendChild(span);
+
+    const ctrl = new RevealController(el, {
+      mode,
+      config,
+      delayIn: delayIn + i * stagger,
+      onUpdate: (v) => {
+        span.style.opacity = `${clamp01(v)}`;
+        span.style.transform = `translateY(${(1 - v) * startY}em)`;
+      },
+    });
+    controllers.push(ctrl);
+  });
+
+  el.appendChild(container);
+  return {
+    trigger: (enabled = true) => {
+      for (const c of controllers) c.setEnabled(enabled);
+    },
+  };
+};
+
+/**
+ * ScrollTrigger with viewport-relative poses, 10-frame out-of-view tail, and smoothed progress.
+ */
+const createScrollTrigger = ({
+  element,
+  start = "top bottom",
+  end = "bottom top",
+  springConfig = SPRINGS.TRIGGER,
+  onProgress,
+  onSmoothProgress,
+  onToggle,
+}) => {
+  let inView = false;
+  let tailFrames = 0;
+  let lastRaw = -1;
+  const smoothSpring = onSmoothProgress ? new Spring(0, springConfig, 0.0005) : null;
+  if (smoothSpring) {
+    smoothSpring.onUpdate = (v) => onSmoothProgress(v);
+  }
+
+  const compute = () => {
+    const bb = element.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const poses = {
+      top_top: bb.top,
+      center_top: bb.top + bb.height / 2,
+      bottom_top: bb.bottom,
+      top_bottom: bb.top - vh,
+      center_bottom: bb.top + bb.height / 2 - vh,
+      bottom_bottom: bb.bottom - vh,
+      top_center: bb.top - vh / 2,
+      center_center: bb.top + bb.height / 2 - vh / 2,
+      bottom_center: bb.bottom - vh / 2,
+    };
+    const sKey = start.replace(" ", "_");
+    const eKey = end.replace(" ", "_");
+    const scrollStart = poses[sKey];
+    const scrollEnd = poses[eKey];
+    const length = Math.abs(scrollStart - scrollEnd) || 1;
+    const progress = Math.min(Math.max(0, 1 - (scrollStart + length) / length), 1);
+
+    if (progress !== lastRaw) {
+      lastRaw = progress;
+      onProgress?.(progress);
+      smoothSpring?.setTarget(progress);
+      if (onToggle) onToggle(progress >= 1);
+    }
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        inView = true;
+        tailFrames = 10;
+        compute();
+      } else {
+        inView = false;
+      }
+    }
+  }, { rootMargin: "100px 0px" });
+  io.observe(element);
+
+  const unsub = subscribe(() => {
+    if (!inView) {
+      if (tailFrames <= 0) return;
+      tailFrames -= 1;
+    }
+    compute();
+  }, () => 10);
+
+  // Initial sync
+  compute();
+
+  return () => {
+    io.disconnect();
+    unsub();
+    smoothSpring?.destroy();
+  };
+};
+
+// ============================================================================
+// STICKY STACK
+// ============================================================================
+const setupStickyStack = () => {
+  const RECEDE_SCALE = 0.9;
+  const RECEDE_SHADE = 0.55;
+  const phone = window.matchMedia("(max-width: 639px)");
+  const layers = Array.from(document.querySelectorAll(".stack-pinned"));
+  const nextEls = [
+    layers[1],
+    document.querySelector("[data-timeline]").parentElement,
+  ];
+  const pinned = layers.map((layer, i) => ({
+    inner: layer.querySelector(".stack-inner"),
+    shade: layer.querySelector(".stack-shade"),
+    next: nextEls[i],
+  }));
+
+  let pending = false;
+  const apply = () => {
+    pending = false;
+    const view = window.innerHeight || 1;
+    const shrink = phone.matches ? 0 : 1 - RECEDE_SCALE;
+    for (const { inner, shade, next } of pinned) {
+      const p = Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / view));
+      inner.style.transform = p > 0 && shrink > 0 ? `scale(${1 - shrink * p})` : "";
+      inner.style.willChange = p > 0 && shrink > 0 ? "transform" : "";
+      shade.style.opacity = `${RECEDE_SHADE * p}`;
+      inner.style.visibility = p >= 1 ? "hidden" : "visible";
+    }
+  };
+
+  const schedule = () => {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(apply);
+    }
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  apply();
+};
+setupStickyStack();
+
+// ============================================================================
+// 1 & 2. HERO SCENE (THREE.JS) + FALLBACK + LOADING VEIL + ENTRANCE
+// ============================================================================
+const CAP_60 = 1000 / 60 - 2;
+const isEnergySaver = () => {
+  const nav = navigator;
+  return Boolean(nav.connection?.saveData) || (nav.deviceMemory ?? 8) <= 2;
+};
+
+const getSceneTier = () => {
+  const coarse = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const width = window.innerWidth;
+  const name =
+    width < 768 || (coarse && width < 1024)
+      ? "mobile"
+      : coarse || width < 1280
+        ? "tablet"
+        : "desktop";
+  const mobile = name === "mobile";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saver = isEnergySaver();
+
+  return {
+    name,
+    mobile,
+    coarsePointer: coarse,
+    reducedMotion,
+    maxDpr: mobile ? 1 : name === "tablet" ? 1.25 : 1.5,
+    frameInterval: name === "desktop" ? 0 : CAP_60,
+    pointerEnabled: !coarse && !reducedMotion,
+    antialias: name === "desktop",
+    trailSamples: mobile ? 28 : name === "tablet" ? 44 : 72,
+    outline: !mobile,
+    reveal: !mobile,
+    freeze: reducedMotion || (mobile && saver),
+  };
+};
+
+const ASSETS = `${ASSET_BASE_URL}/hero/scene`;
+
+const readToken = (token) => {
+  const probe = document.createElement("span");
+  probe.style.cssText = `position:absolute;visibility:hidden;color:var(${token})`;
+  document.body.appendChild(probe);
+  const resolved = getComputedStyle(probe).color;
+  probe.remove();
+  return resolved;
+};
+
+const HEAD_HEIGHT = 5.4;
+const DEG = Math.PI / 180;
+const swing = (v, ampDeg, curve) => {
+  const amp = ampDeg * DEG;
+  if (curve < 1e-3) return amp * v;
+  return (amp * Math.tanh(curve * v)) / Math.tanh(curve);
+};
+
+const HELMET_WORN_OFFSET = new Vector3(0, -0.56, 0.35);
+const HEAD_EXTEND = 0.14;
+const STATIC_POSE = { x: 0.3, y: 0.1 };
+const CAMERA_FOV = 35;
+const CAMERA_Y = 0.1;
+
+const visibleWorldHeight = (cameraZ) =>
+  2 * cameraZ * Math.tan((CAMERA_FOV * Math.PI) / 360);
+
+const fitSubjectToBox = (params, box, canvasHeight) => {
+  if (canvasHeight <= 0 || box.height <= 0) {
+    return { subjectScale: params.subjectScale, subjectY: params.subjectY };
+  }
+  const ratio = box.height / canvasHeight;
+  const world = visibleWorldHeight(params.cameraZ);
+  const centreShift = canvasHeight / 2 - (box.top + box.height / 2);
+  return {
+    subjectScale: params.subjectScale * ratio,
+    subjectY:
+      CAMERA_Y +
+      (params.subjectY - CAMERA_Y) * ratio +
+      (centreShift * world) / canvasHeight,
+  };
+};
+
+const OUTLINE_MAX_WAVES = 8;
+const BACKDROP_Z = -3;
+const REFERENCE_ASPECT = 1.778;
+const PORT_WIDTH = 1440;
+const MIN_FIT = 0.9;
+const NARROW_STEP = 0.25;
+const STEP_UNDER = 1280;
+
+const AUTO_SWEEP_PATH = [
+  { x: -0.85, y: -0.62 },
+  { x: 0.78, y: -0.2 },
+  { x: -0.7, y: 0.2 },
+  { x: 0.82, y: 0.6 },
+];
+
+const revealTrailFunction = (
+  name, trail, boundsMin, boundsMax, pace, warp, length, radius, samples
+) => /* glsl */ `
+  float ${name}(vec2 ndc) {
+    float gate = smoothstep(uGateStart, uGateStart + uGateWidth, ${pace});
+    if (gate <= 0.0) return 0.0;
+
+    vec2 bounded = vec2(ndc.x * uAspect, ndc.y);
+    if (any(lessThan(bounded, ${boundsMin})) || any(greaterThan(bounded, ${boundsMax}))) {
+      return 0.0;
+    }
+
+    vec2 point = bounded;
+    if (${warp} > 0.001) {
+      vec2 noiseUv = ndc * 0.5 + 0.5;
+      float nx = texture2D(uNoiseTex, noiseUv * uWarpScale + vec2(uTime * 0.07, uTime * 0.05)).r;
+      float ny = texture2D(uNoiseTex, noiseUv * uWarpScale * 1.4 - vec2(uTime * 0.06, uTime * 0.09)).r;
+      point += (vec2(nx, ny) - 0.5) * ${warp} * 0.22;
+    }
+
+    float radius = ${radius} * mix(uIdleScale, 1.0, ${pace});
+    float taper = uTaper * mix(uTaperIdle, uTaperFast, ${pace});
+
+    float span = max(${length} * float(${samples} - 1), 1.0);
+    float ceiling = uThreshold + uEdge;
+    float trail = 0.0;
+    for (int i = 0; i < ${samples} - 1; i++) {
+      if (float(i) >= span) break;
+      float weight = pow(1.0 - float(i) / span, taper);
+      if (weight <= trail) break;
+
+      vec2 a = vec2(${trail}[i].x * uAspect, ${trail}[i].y);
+      vec2 b = vec2(${trail}[i + 1].x * uAspect, ${trail}[i + 1].y);
+      float r = radius * weight;
+      trail = max(trail, weight * smoothstep(r, r * 0.35, revealSegment(point, a, b)));
+
+      if (trail >= ceiling) break;
+    }
+
+    return smoothstep(uThreshold - uEdge, uThreshold + uEdge, trail) * gate;
+  }
+`;
+
+const buildRevealDeclarations = (samples) => /* glsl */ `
+  uniform vec2 uTrail[${samples}];
+  uniform vec2 uTrailMin;
+  uniform vec2 uTrailMax;
+  uniform float uPace;
+  uniform vec2 uSweep[${samples}];
+  uniform vec2 uSweepMin;
+  uniform vec2 uSweepMax;
+  uniform float uSweepPace;
+  uniform float uSweepWarp;
+  uniform float uSweepLength;
+  uniform float uSweepRadius;
+  uniform float uAspect;
+  uniform float uRadius;
+  uniform float uIdleScale;
+  uniform float uTaper;
+  uniform float uTaperIdle;
+  uniform float uTaperFast;
+  uniform float uLength;
+  uniform float uGateStart;
+  uniform float uGateWidth;
+  uniform float uWarpScale;
+  uniform float uTime;
+  uniform float uEdge;
+  uniform float uThreshold;
+  uniform float uWarp;
+  uniform float uRevealMix;
+  uniform sampler2D uNoiseTex;
+
+  float revealSegment(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  ${revealTrailFunction("revealCursorTrail", "uTrail", "uTrailMin", "uTrailMax", "uPace", "uWarp", "uLength", "uRadius", samples)}
+  ${revealTrailFunction("revealSweepTrail", "uSweep", "uSweepMin", "uSweepMax", "uSweepPace", "uSweepWarp", "uSweepLength", "uSweepRadius", samples)}
+
+  float revealTrail(vec2 ndc) {
+    float cursor = revealCursorTrail(ndc);
+    if (cursor >= 1.0) return 1.0;
+    return max(cursor, revealSweepTrail(ndc));
+  }
+`;
+
+const DEFAULT_PARAMS = {
+  cameraZ: 6.5,
+  subjectScale: 1.15,
+  subjectX: 0,
+  subjectY: 0.42,
+  subjectParallax: 0.02,
+  riseDistance: 200,
+  riseDuration: 2,
+  headScale: 0.8,
+  headY: 0.58,
+  headParallax: 0.005,
+  headRelight: 0.32,
+  helmetScale: 0.69,
+  helmetX: -0.08,
+  helmetY: 0.45,
+  helmetZ: 0,
+  helmetFollow: 0.01,
+  helmetAmpX: 2.5,
+  helmetCurveX: 0,
+  helmetAmpY: 2.1,
+  helmetCurveY: 0,
+  helmetBrightness: 1,
+  trailRadius: 0.46,
+  trailIdleScale: 0.28,
+  trailTaper: 1.9,
+  trailTaperIdle: 1.6,
+  trailTaperFast: 1.25,
+  trailLength: 0.64,
+  revealThreshold: 0.08,
+  revealEdge: 0.005,
+  revealWarp: 1.29,
+  revealWarpScale: 2.9,
+  revealSpeed: 1.25,
+  pointerLerp: 0.17,
+  pacePeak: 0.029,
+  paceAttack: 0.09,
+  paceRelease: 0.205,
+  paceThreshold: 0.06,
+  paceRamp: 0.15,
+  outlinePeriod: 3.1,
+  sweepWarp: 0.86,
+  sweepLength: 0.67,
+  sweepRadius: 0.33,
+  outlineStagger: 1.2,
+  outlineOpacity: 0.09,
+  outlineWidth: 0.15,
+  outlineBase: 0,
+  outlineLightness: 0.64,
+  bgLineScale: 3.8,
+  bgLineCount: 2.5,
+  bgLineThickness: 1.4,
+  bgLineOpacity: 0.85,
+  bgWaveAmount: 0.37,
+  bgWaveSpeed: 1.66,
+  bgRevealLightness: 0.62,
+  bgRevealLightnessAlt: 0.44,
+  bgRevealOpacity: 1,
+  introDuration: 4,
+  burnStart: 0.14,
+  burnSoftness: 0.02,
+  burnGlow: 4,
+  autoSweepAmount: 0,
+  autoSweepPeriod: 5,
+  autoSweepStroke: 0.45,
+  autoSweepHold: 0,
+};
+
+const outlineVertex = /* glsl */ `
+  varying float vHeight;
+  uniform float uMinY;
+  uniform float uRangeY;
+  void main() {
+    vHeight = (position.y - uMinY) / max(uRangeY, 0.0001);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const outlineFragment = /* glsl */ `
+  varying float vHeight;
+  uniform float uTime;
+  uniform float uPeriod;
+  uniform float uStagger;
+  uniform float uOpacity;
+  uniform float uBase;
+  uniform float uWidth;
+  uniform float uLightness;
+  uniform float uRevealMix;
+  uniform vec3 uColor;
+
+  void main() {
+    float width = max(uWidth, 0.0001);
+    float period = max(uPeriod, 0.0001);
+    float stagger = max(uStagger, 0.0001);
+
+    float start = 1.0 + width * 3.0;
+    float travel = 1.0 + width * 6.0;
+
+    float wave = 0.0;
+    for (int i = 0; i < ${OUTLINE_MAX_WAVES}; i++) {
+      float age = mod(uTime, stagger) + float(i) * stagger;
+      if (age > period) break;
+      float centre = start - (age / period) * travel;
+      float d = (vHeight - centre) / width;
+      wave = max(wave, exp(-d * d));
+    }
+
+    vec3 stroke = mix(uColor, vec3(1.0), uLightness);
+    gl_FragColor = vec4(stroke, (uBase + wave * uOpacity) * uRevealMix);
+  }
+`;
+
+const backdropVertex = /* glsl */ `
+  varying vec4 vBackdropClip;
+  void main() {
+    vec4 clip = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vBackdropClip = clip;
+    gl_Position = clip;
+  }
+`;
+
+const buildBackdropFragment = (samples) => /* glsl */ `
+  varying vec4 vBackdropClip;
+  uniform vec3 uBackground;
+  uniform vec3 uLineColor;
+  uniform vec3 uRevealColor;
+  uniform vec3 uRevealColorAlt;
+  uniform float uLineScale;
+  uniform float uLineCount;
+  uniform float uLineThickness;
+  uniform float uLineOpacity;
+  uniform float uWaveAmount;
+  uniform float uWaveSpeed;
+  uniform float uRevealOpacity;
+  ${buildRevealDeclarations(samples)}
+
+  float backdropField(vec2 p, float t) {
+    float f = sin(p.x * 1.00 + t * 0.60) * 0.50;
+    f += sin(p.y * 0.85 - t * 0.45) * 0.45;
+    f += sin((p.x + p.y) * 0.65 + t * 0.35) * 0.35;
+    f += sin((p.x - p.y) * 0.95 - t * 0.55) * 0.25;
+    return f * 0.5 + 0.5;
+  }
+
+  void main() {
+    vec2 ndc = vBackdropClip.xy / vBackdropClip.w;
+    vec2 p = vec2(ndc.x * uAspect, ndc.y) * uLineScale;
+
+    float t = uTime * uWaveSpeed;
+    vec2 q = p;
+    q.x += sin(p.y * 0.8 + t * 0.7) * uWaveAmount;
+    q.y += cos(p.x * 0.7 - t * 0.6) * uWaveAmount;
+
+    float scaled = backdropField(q, t) * uLineCount;
+    float w = max(fwidth(scaled) * uLineThickness, 1e-5);
+    float line = 1.0 - smoothstep(0.0, w, abs(fract(scaled) - 0.5));
+
+    vec3 color = mix(uBackground, uLineColor, line * uLineOpacity * uRevealMix);
+
+    float parity = mod(floor(scaled + 0.5), 2.0);
+    vec3 revealShade = mix(uRevealColor, uRevealColorAlt, parity);
+
+    if (uRevealOpacity > 0.001) {
+      color = mix(
+        color,
+        revealShade,
+        revealTrail(ndc) * uRevealMix * uRevealOpacity
+      );
+    }
+
+    gl_FragColor = vec4(color, 1.0);
+    #include <colorspace_fragment>
+  }
+`;
+
+const headVertex = /* glsl */ `
+  uniform float uExtend;
+  varying vec2 vUv;
+  void main() {
+    vUv = vec2(uv.x, 1.0 - (1.0 - uv.y) * (1.0 + uExtend));
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const headFragment = /* glsl */ `
+  uniform sampler2D uDiffuse;
+  uniform sampler2D uDepth;
+  uniform sampler2D uAlpha;
+  uniform sampler2D uNormal;
+  uniform vec2 uParallax;
+  uniform float uReveal;
+  uniform float uDepthScale;
+  uniform float uRelight;
+  varying vec2 vUv;
+  void main() {
+    float depth = texture2D(uDepth, vUv).r;
+    vec2 offset = uParallax * (depth - 0.5) * uDepthScale;
+    vec2 uv = vUv + offset;
+    vec4 color = texture2D(uDiffuse, uv);
+    float alpha = texture2D(uAlpha, uv).r;
+
+    vec3 normal = normalize(texture2D(uNormal, uv).rgb * 2.0 - 1.0);
+    vec3 lightDir = normalize(vec3(uParallax * 1.6, 1.0));
+    float lambert = max(dot(normal, lightDir), 0.0) - 0.72;
+    vec3 lit = color.rgb * (1.0 + lambert * uRelight);
+
+    gl_FragColor = vec4(clamp(lit, 0.0, 1.0), alpha * uReveal);
+    #include <colorspace_fragment>
+  }
+`;
+
+class HeroScene {
+  constructor(canvas) {
+    this.scene = new Scene();
+    this.camera = new PerspectiveCamera(CAMERA_FOV, 1, 0.1, 50);
+    this.headMaterial = null;
+    this.headMesh = null;
+    this.shellMaterial = null;
+    this.helmetTextures = [];
+    this.revealUniforms = null;
+    this.outlineMaterial = null;
+    this.outlineMesh = null;
+    this.helmetGroup = new Group();
+    this.helmetPivot = new Group();
+    this.subjectGroup = new Group();
+    this.backdropMesh = null;
+    this.backdropMaterial = null;
+    this.params = { ...DEFAULT_PARAMS };
+    this.pointer = { x: 0, y: 0 };
+    this.smoothed = { x: 0, y: 0 };
+    this.lastSmoothed = { x: 0, y: 0 };
+    this.pointerSeen = false;
+    this.tilt = 0;
+    this.yaw = 0;
+    this.pace = 0;
+    this.readyAt = null;
+    this.intro = 0;
+    this.viewportHeight = 1;
+    this.viewportWidth = 1;
+    this.riseStarted = false;
+    this.riseAt = null;
+    this.sweepPointer = { x: AUTO_SWEEP_PATH[0].x, y: AUTO_SWEEP_PATH[0].y };
+    this.sweepSmoothed = { ...this.sweepPointer };
+    this.sweepLast = { ...this.sweepPointer };
+    this.sweepPace = 0;
+    this.sweepCycle = 0;
+    this.aspect = 1;
+    this.reveal = 0;
+    this.settled = false;
+    this.disposed = false;
+    this.startTime = null;
+    this.ready = false;
+    this.onReady = null;
+    this.onFail = null;
+
+    this._tier = getSceneTier();
+    this.samples = this._tier.trailSamples;
+    this.trail = Array.from({ length: this.samples }, () => new Vector2(STATIC_POSE.x, -STATIC_POSE.y));
+    this.sweepTrail = Array.from({ length: this.samples }, () => new Vector2(AUTO_SWEEP_PATH[0].x, -AUTO_SWEEP_PATH[0].y));
+
+    this.renderer = new WebGLRenderer({
+      canvas,
+      alpha: false,
+      antialias: this._tier.antialias,
+      stencil: false,
+      powerPreference: this._tier.mobile ? "default" : "high-performance",
+    });
+    this.renderer.setClearColor(new Color(getComputedStyle(document.body).backgroundColor));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this._tier.maxDpr));
+    this.renderer.toneMapping = ACESFilmicToneMapping;
+
+    if (!this._tier.pointerEnabled) this.parkPointer();
+
+    this.camera.position.set(0, CAMERA_Y, 6.5);
+    this.helmetGroup.add(this.helmetPivot);
+    this.subjectGroup.add(this.helmetGroup);
+    this.scene.add(this.subjectGroup);
+
+    void this.load();
+  }
+
+  get tier() {
+    return this._tier;
+  }
+
+  retune() {
+    const fresh = getSceneTier();
+    const previous = this._tier;
+    const tier = {
+      ...fresh,
+      antialias: previous.antialias,
+      trailSamples: previous.trailSamples,
+    };
+    this._tier = tier;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, tier.maxDpr));
+    if (this.outlineMesh) this.outlineMesh.visible = tier.outline;
+    if (!tier.pointerEnabled) this.parkPointer();
+    else if (!previous.pointerEnabled) this.pointerSeen = false;
+    if (!tier.freeze) this.settled = false;
+    return tier;
+  }
+
+  parkPointer() {
+    this.pointer = { ...STATIC_POSE };
+    this.smoothed = { ...STATIC_POSE };
+    this.lastSmoothed = { ...STATIC_POSE };
+    this.tilt = this.pitchFor(STATIC_POSE.y);
+    this.yaw = this.yawFor(STATIC_POSE.x);
+    this.pointerSeen = false;
+  }
+
+  beginRise() {
+    this.riseStarted = true;
+  }
+
+  setPointer(x, y) {
+    this.pointer.x = x;
+    this.pointer.y = y;
+    if (!this.pointerSeen) {
+      this.pointerSeen = true;
+      this.smoothed.x = x;
+      this.smoothed.y = y;
+      this.lastSmoothed.x = x;
+      this.lastSmoothed.y = y;
+      this.tilt = this.pitchFor(y);
+      this.yaw = this.yawFor(x);
+    }
+  }
+
+  pitchFor(y) {
+    return swing(y, this.params.helmetAmpX, this.params.helmetCurveX);
+  }
+
+  yawFor(x) {
+    return swing(x, this.params.helmetAmpY, this.params.helmetCurveY);
+  }
+
+  setParams(partial) {
+    Object.assign(this.params, partial);
+    this.settled = false;
+  }
+
+  resize(width, height) {
+    this.renderer.setSize(width, height, false);
+    this.viewportHeight = Math.max(height, 1);
+    this.viewportWidth = Math.max(width, 1);
+    this.aspect = width / height;
+    this.camera.aspect = this.aspect;
+    this.camera.updateProjectionMatrix();
+    if (this.revealUniforms) this.revealUniforms.uAspect.value = this.aspect;
+  }
+
+  update(time) {
+    if (this.disposed || this.settled) return;
+    if (this.startTime === null) this.startTime = time;
+    const t = (time - this.startTime) / 1000;
+    const p = this.params;
+
+    if (this._tier.freeze && this.reveal > 0.995 && this.intro >= 1) {
+      this.settled = true;
+    }
+
+    const autoEnabled = p.autoSweepAmount > 0 && !this._tier.freeze && this.intro >= 1;
+    if (autoEnabled) {
+      const cycle = t % Math.max(p.autoSweepPeriod, 0.001);
+      if (cycle < this.sweepCycle) this.resetSweep();
+      this.sweepCycle = cycle;
+
+      const legs = AUTO_SWEEP_PATH.length - 1;
+      const stroke = Math.max(p.autoSweepStroke, 0.05);
+      const slot = stroke + Math.max(p.autoSweepHold, 0);
+      const leg = Math.floor(cycle / slot);
+
+      if (leg < legs) {
+        const local = Math.min(1, (cycle - leg * slot) / stroke);
+        const eased = 1 - (1 - local) * (1 - local);
+        const from = AUTO_SWEEP_PATH[leg];
+        const to = AUTO_SWEEP_PATH[leg + 1];
+        this.sweepPointer.x = (from.x + (to.x - from.x) * eased) * p.autoSweepAmount;
+        this.sweepPointer.y = (from.y + (to.y - from.y) * eased) * p.autoSweepAmount;
+      }
+    }
+
+    this.sweepSmoothed.x += (this.sweepPointer.x - this.sweepSmoothed.x) * p.pointerLerp;
+    this.sweepSmoothed.y += (this.sweepPointer.y - this.sweepSmoothed.y) * p.pointerLerp;
+
+    const sweepStep = Math.hypot(
+      this.sweepSmoothed.x - this.sweepLast.x,
+      this.sweepSmoothed.y - this.sweepLast.y
+    );
+    const sweepTarget = autoEnabled ? Math.min(1, sweepStep / Math.max(p.pacePeak, 1e-5)) : 0;
+    this.sweepPace += (sweepTarget - this.sweepPace) * (sweepTarget > this.sweepPace ? p.paceAttack : p.paceRelease);
+    this.sweepLast.x = this.sweepSmoothed.x;
+    this.sweepLast.y = this.sweepSmoothed.y;
+
+    const oldestSweep = this.sweepTrail.pop();
+    if (oldestSweep) {
+      oldestSweep.set(this.sweepSmoothed.x, -this.sweepSmoothed.y);
+      this.sweepTrail.unshift(oldestSweep);
+    }
+
+    this.smoothed.x += (this.pointer.x - this.smoothed.x) * p.pointerLerp;
+    this.smoothed.y += (this.pointer.y - this.smoothed.y) * p.pointerLerp;
+
+    if (this.ready) {
+      if (this.readyAt === null) this.readyAt = t;
+      this.intro = Math.min(1, (t - this.readyAt) / Math.max(p.introDuration, 0.001));
+      if (this._tier.freeze) this.intro = 1;
+    }
+
+    this.camera.position.z = p.cameraZ;
+
+    this.subjectGroup.scale.setScalar(p.subjectScale * this.narrowFit());
+    this.subjectGroup.position.x =
+      p.subjectX +
+      (this.viewportWidth < STEP_UNDER && this.aspect >= 1.2 ? NARROW_STEP : 0) +
+      this.smoothed.x * p.subjectParallax;
+    this.subjectGroup.position.y =
+      p.subjectY - this.smoothed.y * p.subjectParallax - this.riseOffset(t, p);
+
+    if (this.headMaterial) {
+      this.headMaterial.uniforms.uParallax.value.set(this.smoothed.x, -this.smoothed.y);
+      this.headMaterial.uniforms.uReveal.value = this.reveal;
+      this.headMaterial.uniforms.uDepthScale.value = p.headParallax;
+      this.headMaterial.uniforms.uRelight.value = p.headRelight;
+    }
+    if (this.headMesh) {
+      this.headMesh.scale.setScalar(p.headScale);
+      this.headMesh.position.y = -0.55 + p.headY - (HEAD_HEIGHT * HEAD_EXTEND * p.headScale) / 2;
+    }
+
+    this.tilt += (this.pitchFor(this.smoothed.y) - this.tilt) * p.pointerLerp;
+    this.yaw += (this.yawFor(this.smoothed.x) - this.yaw) * p.pointerLerp;
+    this.helmetPivot.rotation.x = this.tilt;
+    this.helmetPivot.rotation.y = this.yaw;
+    this.helmetGroup.position.x = p.helmetX + this.smoothed.x * p.helmetFollow;
+    this.helmetGroup.position.y = p.helmetY - this.smoothed.y * p.helmetFollow * 0.8;
+    this.helmetGroup.position.z = p.helmetZ;
+    this.helmetGroup.scale.setScalar(p.helmetScale);
+
+    const step = Math.hypot(
+      this.smoothed.x - this.lastSmoothed.x,
+      this.smoothed.y - this.lastSmoothed.y
+    );
+    if (this._tier.pointerEnabled) {
+      const target = Math.min(1, step / Math.max(p.pacePeak, 1e-5));
+      this.pace += (target - this.pace) * (target > this.pace ? p.paceAttack : p.paceRelease);
+    } else if (!autoEnabled && this.intro >= 1 && this._tier.reveal) {
+      this.pace = 1;
+    }
+    this.lastSmoothed.x = this.smoothed.x;
+    this.lastSmoothed.y = this.smoothed.y;
+
+    const oldest = this.trail.pop();
+    if (oldest) {
+      oldest.set(this.smoothed.x, -this.smoothed.y);
+      this.trail.unshift(oldest);
+    }
+
+    if (this.revealUniforms) {
+      this.revealUniforms.uAspect.value = this.aspect;
+      this.revealUniforms.uRadius.value = p.trailRadius;
+      this.revealUniforms.uIdleScale.value = p.trailIdleScale;
+      this.revealUniforms.uTaper.value = p.trailTaper;
+      this.revealUniforms.uTaperIdle.value = p.trailTaperIdle;
+      this.revealUniforms.uTaperFast.value = p.trailTaperFast;
+      this.revealUniforms.uLength.value = p.trailLength;
+      this.revealUniforms.uPace.value = this.pace;
+      this.revealUniforms.uGateStart.value = p.paceThreshold;
+      this.revealUniforms.uGateWidth.value = p.paceRamp;
+      this.revealUniforms.uWarpScale.value = p.revealWarpScale;
+      this.revealUniforms.uTime.value = t * p.revealSpeed;
+      this.revealUniforms.uRevealMix.value = this.reveal;
+      this.revealUniforms.uThreshold.value = p.revealThreshold;
+      this.revealUniforms.uEdge.value = p.revealEdge;
+      this.revealUniforms.uWarp.value = p.revealWarp;
+      this.revealUniforms.uIntro.value = this.intro;
+      this.revealUniforms.uBurnStart.value = p.burnStart;
+      this.revealUniforms.uBurnSoft.value = p.burnSoftness;
+      this.revealUniforms.uBurnGlow.value = p.burnGlow;
+      this.revealUniforms.uSweepPace.value = this.sweepPace;
+      this.revealUniforms.uSweepWarp.value = p.sweepWarp;
+      this.revealUniforms.uSweepLength.value = p.sweepLength;
+      this.revealUniforms.uSweepRadius.value = p.sweepRadius;
+
+      this.writeTrailBounds(
+        this.trail, p.trailLength, p.revealWarp, p.trailRadius,
+        this.revealUniforms.uTrailMin.value, this.revealUniforms.uTrailMax.value
+      );
+      this.writeTrailBounds(
+        this.sweepTrail, p.sweepLength, p.sweepWarp, p.sweepRadius,
+        this.revealUniforms.uSweepMin.value, this.revealUniforms.uSweepMax.value
+      );
+    }
+
+    if (this.backdropMesh && this.backdropMaterial) {
+      const distance = this.camera.position.z - BACKDROP_Z;
+      const height = 2 * distance * Math.tan((this.camera.fov * Math.PI) / 360) * 1.06;
+      this.backdropMesh.scale.set(height * this.aspect, height, 1);
+
+      const bg = this.backdropMaterial.uniforms;
+      bg.uLineScale.value = p.bgLineScale;
+      bg.uLineCount.value = p.bgLineCount;
+      bg.uLineThickness.value = p.bgLineThickness;
+      bg.uLineOpacity.value = p.bgLineOpacity;
+      bg.uWaveAmount.value = p.bgWaveAmount;
+      bg.uWaveSpeed.value = p.bgWaveSpeed;
+      bg.uRevealOpacity.value = p.bgRevealOpacity;
+      bg.uRevealColor.value.setScalar(p.bgRevealLightness);
+      bg.uRevealColorAlt.value.setScalar(p.bgRevealLightnessAlt);
+    }
+
+    if (this.outlineMaterial) {
+      const outline = this.outlineMaterial.uniforms;
+      outline.uTime.value = t;
+      outline.uPeriod.value = p.outlinePeriod;
+      outline.uStagger.value = p.outlineStagger;
+      outline.uOpacity.value = p.outlineOpacity;
+      outline.uWidth.value = p.outlineWidth;
+      outline.uLightness.value = p.outlineLightness;
+      outline.uBase.value = p.outlineBase;
+      outline.uRevealMix.value = this.reveal * this.burnProgress(p);
+    }
+
+    this.shellMaterial?.color.setScalar(p.helmetBrightness);
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  riseOffset(t, p) {
+    if (this._tier.freeze || p.riseDistance === 0) return 0;
+    let remaining = 1;
+    if (this.riseStarted) {
+      if (this.riseAt === null) this.riseAt = t;
+      const u = Math.min(1, (t - this.riseAt) / Math.max(p.riseDuration, 0.001));
+      remaining = 1 - (1 - (1 - u) * (1 - u));
+    }
+    if (remaining <= 0) return 0;
+    const visible = 2 * p.cameraZ * Math.tan((this.camera.fov * Math.PI) / 360);
+    return remaining * p.riseDistance * (visible / this.viewportHeight);
+  }
+
+  burnProgress(p) {
+    const span = Math.max(1 - p.burnStart, 1e-4);
+    const x = Math.min(1, Math.max(0, (this.intro - p.burnStart) / span));
+    return x * x * (3 - 2 * x);
+  }
+
+  resetSweep() {
+    const start = AUTO_SWEEP_PATH[0];
+    const amount = this.params.autoSweepAmount;
+    const x = start.x * amount;
+    const y = start.y * amount;
+    this.sweepPointer.x = x;
+    this.sweepPointer.y = y;
+    this.sweepSmoothed.x = x;
+    this.sweepSmoothed.y = y;
+    this.sweepLast.x = x;
+    this.sweepLast.y = y;
+    this.sweepPace = 0;
+    for (const sample of this.sweepTrail) sample.set(x, -y);
+  }
+
+  narrowFit() {
+    if (this.viewportWidth >= PORT_WIDTH) return 1;
+    if (this.aspect < 1.2) return 1;
+    return Math.max(MIN_FIT, Math.min(1, this.aspect / REFERENCE_ASPECT));
+  }
+
+  writeTrailBounds(trail, length, warp, radius, min, max) {
+    const active = Math.min(trail.length, Math.ceil(length * (this.samples - 1)) + 1);
+    const margin = radius + warp * 0.22 + 0.05;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let i = 0; i < active; i++) {
+      const sample = trail[i];
+      const x = sample.x * this.aspect;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (sample.y < minY) minY = sample.y;
+      if (sample.y > maxY) maxY = sample.y;
+    }
+    min.set(minX - margin, minY - margin);
+    max.set(maxX + margin, maxY + margin);
+  }
+
+  dispose() {
+    this.disposed = true;
+    this.scene.traverse((object) => {
+      if (object.geometry) object.geometry.dispose();
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      for (const material of materials) {
+        if (!material) continue;
+        for (const value of Object.values(material)) {
+          if (value instanceof Texture) value.dispose();
+        }
+        material.dispose();
+      }
+    });
+    this.renderer.dispose();
+  }
+
+  async load() {
+    const textureLoader = new TextureLoader();
+    const loadTexture = (file, srgb = false, forGltf = false) => {
+      const url = `${ASSETS}/${file}`;
+      return new Promise((resolve, reject) => {
+        textureLoader.load(
+          url,
+          (texture) => {
+            if (srgb) texture.colorSpace = SRGBColorSpace;
+            if (forGltf) texture.flipY = false;
+            texture.minFilter = LinearMipmapLinearFilter;
+            texture.generateMipmaps = true;
+            resolve(texture);
+          },
+          undefined,
+          (err) => {
+            reportAssetError(url);
+            reject(err);
+          }
+        );
+      });
+    };
+
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(DRACO_DECODER_PATH);
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    const hdrUrl = `${ASSETS}/studio-light.hdr`;
+    const glbUrl = `${ASSETS}/helmet3.glb`;
+
+    let env, headMaps, helmetGltf, noise;
+    try {
+      [env, headMaps, helmetGltf, noise] = await Promise.all([
+        new RGBELoader().loadAsync(hdrUrl).catch((e) => { reportAssetError(hdrUrl); throw e; }),
+        Promise.all([
+          loadTexture("person-diffuse.webp", true),
+          loadTexture("person-depth.webp"),
+          loadTexture("person-alpha.webp"),
+          loadTexture("person-normal.webp"),
+        ]),
+        gltfLoader.loadAsync(glbUrl).catch((e) => { reportAssetError(glbUrl); throw e; }),
+        loadTexture("noise.webp"),
+      ]);
+    } catch (err) {
+      this.onFail?.(err);
+      return;
+    }
+    if (this.disposed) return;
+
+    const pmrem = new PMREMGenerator(this.renderer);
+    this.scene.environment = pmrem.fromEquirectangular(env).texture;
+    env.dispose();
+    pmrem.dispose();
+
+    this.buildHead(headMaps[0], headMaps[1], headMaps[2], headMaps[3]);
+    this.buildHelmet(helmetGltf.scene, noise);
+    this.buildBackdrop(noise);
+
+    this.reveal = 1;
+
+    for (const texture of [...headMaps, noise, ...this.helmetTextures]) {
+      this.renderer.initTexture(texture);
+    }
+    await this.renderer.compileAsync(this.scene, this.camera);
+    if (this.disposed) return;
+    this.renderer.render(this.scene, this.camera);
+
+    this.ready = true;
+    this.onReady?.();
+  }
+
+  buildHead(diffuse, depth, alpha, normal) {
+    this.headMaterial = new ShaderMaterial({
+      vertexShader: headVertex,
+      fragmentShader: headFragment,
+      uniforms: {
+        uDiffuse: { value: diffuse },
+        uDepth: { value: depth },
+        uAlpha: { value: alpha },
+        uNormal: { value: normal },
+        uParallax: { value: new Vector2() },
+        uReveal: { value: 0 },
+        uDepthScale: { value: DEFAULT_PARAMS.headParallax },
+        uRelight: { value: DEFAULT_PARAMS.headRelight },
+        uExtend: { value: HEAD_EXTEND },
+      },
+      transparent: true,
+    });
+    const geometry = new PlaneGeometry(HEAD_HEIGHT, HEAD_HEIGHT * (1 + HEAD_EXTEND));
+    const head = new Mesh(geometry, this.headMaterial);
+    head.position.set(0, -0.55, 0);
+    this.headMesh = head;
+    this.subjectGroup.add(head);
+  }
+
+  buildHelmet(root, noise) {
+    noise.wrapS = RepeatWrapping;
+    noise.wrapT = RepeatWrapping;
+
+    this.revealUniforms = {
+      uTrail: { value: this.trail },
+      uTrailMin: { value: new Vector2(-1e3, -1e3) },
+      uTrailMax: { value: new Vector2(1e3, 1e3) },
+      uSweep: { value: this.sweepTrail },
+      uSweepMin: { value: new Vector2(-1e3, -1e3) },
+      uSweepMax: { value: new Vector2(1e3, 1e3) },
+      uSweepPace: { value: 0 },
+      uSweepWarp: { value: DEFAULT_PARAMS.sweepWarp },
+      uSweepLength: { value: DEFAULT_PARAMS.sweepLength },
+      uSweepRadius: { value: DEFAULT_PARAMS.sweepRadius },
+      uAspect: { value: this.aspect },
+      uRadius: { value: DEFAULT_PARAMS.trailRadius },
+      uIdleScale: { value: DEFAULT_PARAMS.trailIdleScale },
+      uTaper: { value: DEFAULT_PARAMS.trailTaper },
+      uTaperIdle: { value: DEFAULT_PARAMS.trailTaperIdle },
+      uTaperFast: { value: DEFAULT_PARAMS.trailTaperFast },
+      uLength: { value: DEFAULT_PARAMS.trailLength },
+      uPace: { value: 0 },
+      uGateStart: { value: DEFAULT_PARAMS.paceThreshold },
+      uGateWidth: { value: DEFAULT_PARAMS.paceRamp },
+      uWarpScale: { value: DEFAULT_PARAMS.revealWarpScale },
+      uTime: { value: 0 },
+      uThreshold: { value: DEFAULT_PARAMS.revealThreshold },
+      uEdge: { value: DEFAULT_PARAMS.revealEdge },
+      uWarp: { value: DEFAULT_PARAMS.revealWarp },
+      uRevealMix: { value: 0 },
+      uNoiseTex: { value: noise },
+      uIntro: { value: 0 },
+      uBurnStart: { value: DEFAULT_PARAMS.burnStart },
+      uBurnSoft: { value: DEFAULT_PARAMS.burnSoftness },
+      uBurnGlow: { value: DEFAULT_PARAMS.burnGlow },
+      uBurnColor: { value: new Color(readToken("--accent")) },
+    };
+
+    root.traverse((object) => {
+      if (!object.isMesh) return;
+      const mesh = object;
+      const shell = mesh.material;
+      shell.side = FrontSide;
+      shell.transparent = true;
+      shell.depthWrite = false;
+      shell.envMapIntensity = 1.3;
+
+      this.injectRevealMask(shell);
+      mesh.renderOrder = 1;
+      this.shellMaterial = shell;
+
+      for (const map of [shell.map, shell.normalMap, shell.roughnessMap, shell.metalnessMap]) {
+        if (map && !this.helmetTextures.includes(map)) {
+          this.helmetTextures.push(map);
+        }
+      }
+    });
+
+    const bounds = new Box3().setFromObject(root);
+    const size = bounds.getSize(new Vector3());
+    const scale = (HEAD_HEIGHT * 0.56) / size.y;
+    root.scale.setScalar(scale);
+    bounds.setFromObject(root);
+    const center = bounds.getCenter(new Vector3());
+    root.position.sub(center);
+    this.helmetPivot.position.copy(HELMET_WORN_OFFSET);
+
+    this.helmetPivot.add(root);
+    this.helmetGroup.updateMatrixWorld(true);
+    this.buildOutline(root);
+  }
+
+  buildOutline(root) {
+    const toGroupLocal = this.helmetPivot.matrixWorld.clone().invert();
+    const geometries = [];
+    root.traverse((object) => {
+      const mesh = object;
+      if (!mesh.isMesh || !mesh.visible || !mesh.geometry) return;
+      const geometry = mesh.geometry.clone();
+      geometry.applyMatrix4(new Matrix4().multiplyMatrices(toGroupLocal, mesh.matrixWorld));
+      for (const name of Object.keys(geometry.attributes)) {
+        if (name !== "position") geometry.deleteAttribute(name);
+      }
+      geometries.push(geometry);
+    });
+    if (!geometries.length) return;
+
+    const merged = mergeGeometries(geometries, false);
+    for (const geometry of geometries) geometry.dispose();
+    if (!merged) return;
+
+    merged.computeBoundingBox();
+    const bounds = merged.boundingBox;
+    const minY = bounds?.min.y ?? 0;
+    const rangeY = bounds ? bounds.max.y - bounds.min.y : 1;
+
+    this.outlineMaterial = new ShaderMaterial({
+      vertexShader: outlineVertex,
+      fragmentShader: outlineFragment,
+      wireframe: true,
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTime: { value: 0 },
+        uPeriod: { value: DEFAULT_PARAMS.outlinePeriod },
+        uStagger: { value: DEFAULT_PARAMS.outlineStagger },
+        uOpacity: { value: DEFAULT_PARAMS.outlineOpacity },
+        uWidth: { value: DEFAULT_PARAMS.outlineWidth },
+        uLightness: { value: DEFAULT_PARAMS.outlineLightness },
+        uBase: { value: DEFAULT_PARAMS.outlineBase },
+        uRevealMix: { value: 0 },
+        uColor: { value: new Color(readToken("--foreground")) },
+        uMinY: { value: minY },
+        uRangeY: { value: rangeY },
+      },
+    });
+
+    const outline = new Mesh(merged, this.outlineMaterial);
+    outline.renderOrder = 3;
+    outline.visible = this._tier.outline;
+    this.outlineMesh = outline;
+    this.helmetPivot.add(outline);
+  }
+
+  injectRevealMask(material) {
+    const uniforms = this.revealUniforms;
+    if (!uniforms) return;
+
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec4 vRevealClip;")
+        .replace("#include <project_vertex>", "#include <project_vertex>\nvRevealClip = gl_Position;");
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+           varying vec4 vRevealClip;
+           uniform float uIntro;
+           uniform float uBurnStart;
+           uniform float uBurnSoft;
+           uniform float uBurnGlow;
+           uniform vec3 uBurnColor;
+           ${buildRevealDeclarations(this.samples)}`
+        )
+        .replace(
+          "#include <alphamap_fragment>",
+          `#include <alphamap_fragment>
+           vec2 revealNdc = vRevealClip.xy / vRevealClip.w;
+           float burnFront = smoothstep(uBurnStart, 1.0, uIntro);
+           float burnNoise = texture2D(uNoiseTex, revealNdc * 0.5 + 0.5).r;
+           float burnHeight = 1.0 - (revealNdc.y * 0.5 + 0.5);
+           float burnAt = mix(burnHeight, burnNoise, 0.45);
+           float intact = smoothstep(burnFront - uBurnSoft, burnFront + uBurnSoft, burnAt);
+           float mask = max(revealTrail(revealNdc), intact);
+           diffuseColor.a *= mask * uRevealMix;
+           float burnEdge = 4.0 * intact * (1.0 - intact);
+           diffuseColor.rgb += uBurnColor * burnEdge * uBurnGlow * uRevealMix;`
+        );
+    };
+  }
+
+  buildBackdrop(noise) {
+    const uniforms = this.revealUniforms;
+    if (!uniforms) return;
+
+    this.backdropMaterial = new ShaderMaterial({
+      vertexShader: backdropVertex,
+      fragmentShader: buildBackdropFragment(this.samples),
+      depthWrite: false,
+      uniforms: {
+        ...uniforms,
+        uNoiseTex: { value: noise },
+        uBackground: { value: new Color(readToken("--background")) },
+        uLineColor: { value: new Color(readToken("--surface-soft")) },
+        uRevealColor: { value: new Color().setScalar(DEFAULT_PARAMS.bgRevealLightness) },
+        uRevealColorAlt: { value: new Color().setScalar(DEFAULT_PARAMS.bgRevealLightnessAlt) },
+        uLineScale: { value: DEFAULT_PARAMS.bgLineScale },
+        uLineCount: { value: DEFAULT_PARAMS.bgLineCount },
+        uLineThickness: { value: DEFAULT_PARAMS.bgLineThickness },
+        uLineOpacity: { value: DEFAULT_PARAMS.bgLineOpacity },
+        uWaveAmount: { value: DEFAULT_PARAMS.bgWaveAmount },
+        uWaveSpeed: { value: DEFAULT_PARAMS.bgWaveSpeed },
+        uRevealOpacity: { value: DEFAULT_PARAMS.bgRevealOpacity },
+      },
+    });
+
+    const backdrop = new Mesh(new PlaneGeometry(1, 1), this.backdropMaterial);
+    backdrop.position.z = BACKDROP_Z;
+    backdrop.renderOrder = -1;
+    this.backdropMesh = backdrop;
+    this.scene.add(backdrop);
+  }
+}
+
+// Mount Hero Scene + Loading Veil + Hero Entrance + Mobile Menu
+const setupHero = () => {
+  const section = document.querySelector("[data-hero]");
+  const container = section.querySelector(".hero-scene-wrap");
+  const canvas = container.querySelector("canvas");
+  const fitBox = section.querySelector(".hero-fit-box");
+
+  const veil = section.querySelector(".loading-veil");
+  const veilContent = section.querySelector(".veil-content");
+  const veilHelmetFill = document.getElementById("veil-helmet-fill");
+  const veilName = document.getElementById("veil-name");
+  const veilMeterTrack = section.querySelector(".veil-meter-track");
+  const veilMeterFill = document.getElementById("veil-meter-fill");
+
+  // Veil name entrance
+  const veilNameSpring = new Spring(0, SPRINGS.LABEL, 0.001);
+  veilNameSpring.onUpdate = (v) => {
+    veilName.style.opacity = `${clamp01(v)}`;
+    veilName.style.transform = `translateY(${(1 - v) * 0.6}rem)`;
+  };
+  veilNameSpring.setTarget(1, 260);
+
+  // Veil progress spring
+  const progressSpring = new Spring(0, SPRINGS.PROGRESS_WAIT, 0.001);
+  progressSpring.onUpdate = (v) => {
+    const p = clamp01(v);
+    veilHelmetFill.style.transform = `scaleY(${p})`;
+    veilMeterFill.style.transform = `scaleX(${p})`;
+  };
+  progressSpring.setTarget(0.7, 0);
+
+  // Hero entrance elements
+  const masthead = document.getElementById("hero-masthead");
+  const driverId = document.getElementById("hero-driver-id");
+  const nameReveal = createTextReveal(document.getElementById("hero-name"), {
+    unit: "word",
+    stagger: 110,
+    delayIn: 180,
+    config: SPRINGS.REVEAL,
+    mode: "once",
+    columnGap: "0.22em",
+  });
+  const metaRows = Array.from(document.querySelectorAll("[data-hero-meta]"));
+  const panelsEl = document.getElementById("hero-panels");
+  const statReveals = Array.from(document.querySelectorAll("[data-hero-stat]")).map((el, idx) =>
+    createTextReveal(el, {
+      unit: "letter",
+      stagger: 26,
+      delayIn: 900 + idx * 90,
+      config: SPRINGS.FIGURE,
+      mode: "forward",
+      columnGap: "0em",
+    })
+  );
+  const actionsEl = document.getElementById("hero-actions");
+
+  let entranceStarted = false;
+  const startHeroEntrance = () => {
+    if (entranceStarted) return;
+    entranceStarted = true;
+
+    const mastSpring = new Spring(0, SPRINGS.REVEAL, 0.001);
+    mastSpring.onUpdate = (v) => { masthead.style.opacity = `${clamp01(v)}`; };
+    mastSpring.setTarget(1, 0);
+
+    const idSpring = new Spring(0, SPRINGS.REVEAL, 0.001);
+    idSpring.onUpdate = (v) => { driverId.style.opacity = `${clamp01(v)}`; };
+    idSpring.setTarget(1, 180);
+
+    nameReveal.trigger(true);
+
+    metaRows.forEach((row, index) => {
+      const s = new Spring(0, SPRINGS.REVEAL, 0.001);
+      s.onUpdate = (v) => {
+        row.style.opacity = `${clamp01(v)}`;
+        row.style.transform = `translateY(${(1 - v) * 0.75}rem)`;
+      };
+      s.setTarget(1, 180 + 260 + index * 130);
+    });
+
+    const panelsSpring = new Spring(0, SPRINGS.REVEAL, 0.001);
+    panelsSpring.onUpdate = (v) => {
+      panelsEl.style.opacity = `${clamp01(v)}`;
+      panelsEl.style.transform = `translateY(${(1 - v) * 1.25}rem)`;
+    };
+    panelsSpring.setTarget(1, 900);
+
+    for (const sr of statReveals) sr.trigger(true);
+
+    const actionsSpring = new Spring(0, SPRINGS.REVEAL, 0.001);
+    actionsSpring.onUpdate = (v) => {
+      actionsEl.style.opacity = `${clamp01(v)}`;
+      actionsEl.style.transform = `translateY(${(1 - v) * 1.25}rem)`;
+    };
+    actionsSpring.setTarget(1, 1500);
+  };
+
+  let scene = null;
+  let veilDone = false;
+  const handleReady = () => {
+    if (veilDone) return;
+    veilDone = true;
+    veil.style.pointerEvents = "none";
+    veil.setAttribute("aria-label", "Loaded");
+
+    progressSpring.setConfig(SPRINGS.PROGRESS_READY);
+    progressSpring.setTarget(1, 0);
+
+    const clearSpring = new Spring(1, SPRINGS.CLEAR, 0.001);
+    clearSpring.onUpdate = (v) => {
+      const c = clamp01(v);
+      veilContent.style.opacity = `${c}`;
+      veilContent.style.transform = `translateY(${-(1 - c) * 0.75}rem)`;
+      veilMeterTrack.style.opacity = `${c}`;
+    };
+    clearSpring.setTarget(0, 0);
+
+    setTimeout(() => {
+      const liftSpring = new Spring(1, SPRINGS.VEIL, 0.001);
+      liftSpring.onUpdate = (v) => {
+        veil.style.opacity = `${clamp01(v)}`;
+      };
+      liftSpring.setTarget(0, 0);
+
+      scene?.beginRise();
+      startHeroEntrance();
+
+      const startPoll = performance.now();
+      const pollRemove = () => {
+        if (!veil.parentNode) return;
+        const opacity = parseFloat(getComputedStyle(veil).opacity);
+        if (opacity <= 0.004 || performance.now() - startPoll >= 3000) {
+          veil.remove();
+        } else {
+          requestAnimationFrame(pollRemove);
+        }
+      };
+      requestAnimationFrame(pollRemove);
+    }, 430 + 240);
+  };
+
+  // Fallback if WebGL unavailable
+  const installFallback = () => {
+    container.innerHTML = "";
+    const bgImg = document.createElement("img");
+    bgImg.src = `${ASSET_BASE_URL}/hero/ui/backdrop-lines.svg`;
+    bgImg.alt = "";
+    bgImg.setAttribute("aria-hidden", "true");
+    bgImg.crossOrigin = "anonymous";
+    bgImg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;";
+    bgImg.onerror = () => reportAssetError(bgImg.src);
+    container.appendChild(bgImg);
+
+    const personImg = document.createElement("img");
+    personImg.src = `${ASSET_BASE_URL}/hero/scene/person-diffuse.webp`;
+    personImg.alt = "Kimi Antonelli";
+    personImg.crossOrigin = "anonymous";
+    personImg.style.cssText = "position:absolute;left:50%;bottom:0;height:90%;width:auto;transform:translateX(-50%);object-fit:contain;";
+    personImg.onerror = () => reportAssetError(personImg.src);
+    if (fitBox && fitBox.offsetParent !== null) {
+      fitBox.appendChild(personImg);
+    } else {
+      container.appendChild(personImg);
+    }
+    handleReady();
+  };
+
+  try {
+    scene = new HeroScene(canvas);
+  } catch {
+    installFallback();
+    return;
+  }
+
+  const applyFit
